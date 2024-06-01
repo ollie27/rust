@@ -1926,7 +1926,6 @@ impl<'test> TestCx<'test> {
 
     fn is_rustdoc(&self) -> bool {
         self.config.src_base.ends_with("rustdoc-ui")
-            || self.config.src_base.ends_with("rustdoc-js")
             || self.config.src_base.ends_with("rustdoc-json")
     }
 
@@ -3149,7 +3148,10 @@ impl<'test> TestCx<'test> {
         if let Some(nodejs) = &self.config.nodejs {
             let out_dir = self.output_base_dir();
 
-            self.document(&out_dir);
+            let proc_res = self.document(&out_dir);
+            if !proc_res.status.success() {
+                self.fatal_proc_rec("rustdoc failed!", &proc_res);
+            }
 
             let root = self.config.find_rust_src_root().unwrap();
             let file_stem =

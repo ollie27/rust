@@ -1,0 +1,2230 @@
+alloc v0.0.0 (C:\Source\rust\library\alloc)
+├── compiler_builtins v0.1.45
+│   └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core)
+│       └── core v0.0.0 (C:\Source\rust\library\core)
+│           [dev-dependencies]
+│           └── rand v0.7.3
+│               ├── getrandom v0.1.14
+│               │   └── cfg-if v0.1.10
+│               │       ├── compiler_builtins v0.1.45 (*)
+│               │       └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│               ├── rand_chacha v0.2.2
+│               │   ├── ppv-lite86 v0.2.8
+│               │   └── rand_core v0.5.1
+│               │       └── getrandom v0.1.14 (*)
+│               └── rand_core v0.5.1 (*)
+└── core v0.0.0 (C:\Source\rust\library\core) (*)
+[dev-dependencies]
+├── rand v0.7.3 (*)
+└── rand_xorshift v0.2.0
+    └── rand_core v0.5.1 (*)
+
+bootstrap v0.0.0 (C:\Source\rust\src\bootstrap)
+├── build_helper v0.1.0 (C:\Source\rust\src\build_helper)
+├── cc v1.0.68
+├── cmake v0.1.44
+│   └── cc v1.0.68
+├── filetime v0.2.14
+│   ├── cfg-if v1.0.0
+│   └── winapi v0.3.9
+├── getopts v0.2.21
+│   ├── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│   ├── rustc-std-workspace-std v1.99.0 (C:\Source\rust\library\rustc-std-workspace-std)
+│   │   └── std v0.0.0 (C:\Source\rust\library\std)
+│   │       ├── alloc v0.0.0 (C:\Source\rust\library\alloc) (*)
+│   │       ├── cfg-if v0.1.10 (*)
+│   │       ├── compiler_builtins v0.1.45 (*)
+│   │       ├── core v0.0.0 (C:\Source\rust\library\core) (*)
+│   │       ├── hashbrown v0.11.0
+│   │       │   ├── compiler_builtins v0.1.45 (*)
+│   │       │   ├── rustc-std-workspace-alloc v1.99.0 (C:\Source\rust\library\rustc-std-workspace-alloc)
+│   │       │   │   └── alloc v0.0.0 (C:\Source\rust\library\alloc) (*)
+│   │       │   └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│   │       ├── libc v0.2.93
+│   │       │   └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│   │       ├── panic_abort v0.0.0 (C:\Source\rust\library\panic_abort)
+│   │       │   ├── alloc v0.0.0 (C:\Source\rust\library\alloc) (*)
+│   │       │   ├── cfg-if v0.1.10 (*)
+│   │       │   ├── compiler_builtins v0.1.45 (*)
+│   │       │   ├── core v0.0.0 (C:\Source\rust\library\core) (*)
+│   │       │   └── libc v0.2.93 (*)
+│   │       ├── panic_unwind v0.0.0 (C:\Source\rust\library\panic_unwind)
+│   │       │   ├── alloc v0.0.0 (C:\Source\rust\library\alloc) (*)
+│   │       │   ├── cfg-if v0.1.10 (*)
+│   │       │   ├── compiler_builtins v0.1.45 (*)
+│   │       │   ├── core v0.0.0 (C:\Source\rust\library\core) (*)
+│   │       │   ├── libc v0.2.93 (*)
+│   │       │   └── unwind v0.0.0 (C:\Source\rust\library\unwind)
+│   │       │       ├── cfg-if v0.1.10 (*)
+│   │       │       ├── compiler_builtins v0.1.45 (*)
+│   │       │       ├── core v0.0.0 (C:\Source\rust\library\core) (*)
+│   │       │       └── libc v0.2.93 (*)
+│   │       │       [build-dependencies]
+│   │       │       └── cc v1.0.68
+│   │       │           └── jobserver v0.1.22
+│   │       ├── rustc-demangle v0.1.18
+│   │       │   ├── compiler_builtins v0.1.45 (*)
+│   │       │   └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│   │       ├── std_detect v0.1.5 (C:\Source\rust\library\stdarch\crates\std_detect)
+│   │       │   ├── cfg-if v0.1.10 (*)
+│   │       │   ├── compiler_builtins v0.1.45 (*)
+│   │       │   ├── libc v0.2.93 (*)
+│   │       │   ├── rustc-std-workspace-alloc v1.99.0 (C:\Source\rust\library\rustc-std-workspace-alloc) (*)
+│   │       │   └── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│   │       └── unwind v0.0.0 (C:\Source\rust\library\unwind) (*)
+│   │       [dev-dependencies]
+│   │       └── rand v0.7.3 (*)
+│   └── unicode-width v0.1.8
+│       ├── compiler_builtins v0.1.45 (*)
+│       ├── rustc-std-workspace-core v1.99.0 (C:\Source\rust\library\rustc-std-workspace-core) (*)
+│       └── rustc-std-workspace-std v1.99.0 (C:\Source\rust\library\rustc-std-workspace-std) (*)
+├── ignore v0.4.17
+│   ├── crossbeam-utils v0.8.3
+│   │   ├── cfg-if v1.0.0
+│   │   └── lazy_static v1.4.0
+│   │   [build-dependencies]
+│   │   └── autocfg v1.0.0
+│   ├── globset v0.4.5
+│   │   ├── aho-corasick v0.7.13
+│   │   │   └── memchr v2.4.0
+│   │   ├── bstr v0.2.13
+│   │   │   └── memchr v2.4.0
+│   │   ├── fnv v1.0.7
+│   │   ├── log v0.4.14
+│   │   │   └── cfg-if v1.0.0
+│   │   └── regex v1.4.3
+│   │       ├── aho-corasick v0.7.13 (*)
+│   │       ├── memchr v2.4.0
+│   │       ├── regex-syntax v0.6.22
+│   │       └── thread_local v1.0.1
+│   │           └── lazy_static v1.4.0
+│   ├── lazy_static v1.4.0
+│   ├── log v0.4.14 (*)
+│   ├── memchr v2.4.0
+│   ├── regex v1.4.3 (*)
+│   ├── same-file v1.0.6
+│   │   └── winapi-util v0.1.5
+│   │       └── winapi v0.3.9
+│   ├── thread_local v1.0.1 (*)
+│   ├── walkdir v2.3.1
+│   │   ├── same-file v1.0.6 (*)
+│   │   ├── winapi v0.3.9
+│   │   └── winapi-util v0.1.5 (*)
+│   └── winapi-util v0.1.5 (*)
+├── lazy_static v1.4.0
+├── libc v0.2.93 (*)
+├── merge v0.1.0
+│   ├── merge_derive v0.1.0 (proc-macro)
+│   │   ├── proc-macro-error v1.0.4
+│   │   │   ├── proc-macro-error-attr v1.0.4 (proc-macro)
+│   │   │   │   ├── proc-macro2 v1.0.24
+│   │   │   │   │   └── unicode-xid v0.2.1
+│   │   │   │   └── quote v1.0.7
+│   │   │   │       └── proc-macro2 v1.0.24 (*)
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── version_check v0.9.3
+│   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │   │   ├── quote v1.0.7 (*)
+│   │   │   └── syn v1.0.65
+│   │   │       ├── proc-macro2 v1.0.24 (*)
+│   │   │       ├── quote v1.0.7 (*)
+│   │   │       └── unicode-xid v0.2.1
+│   │   │   [build-dependencies]
+│   │   │   └── version_check v0.9.3
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   └── num-traits v0.2.12
+│       [build-dependencies]
+│       └── autocfg v1.0.0
+├── num_cpus v1.13.0
+│   └── libc v0.2.93 (*)
+├── opener v0.4.1
+│   └── winapi v0.3.9
+├── serde v1.0.125
+│   └── serde_derive v1.0.125 (proc-macro)
+│       ├── proc-macro2 v1.0.24 (*)
+│       ├── quote v1.0.7 (*)
+│       └── syn v1.0.65 (*)
+├── serde_json v1.0.59
+│   ├── indexmap v1.6.0
+│   │   └── hashbrown v0.9.1
+│   │   [build-dependencies]
+│   │   └── autocfg v1.0.0
+│   ├── itoa v0.4.6
+│   ├── ryu v1.0.5
+│   └── serde v1.0.125 (*)
+├── time v0.1.43
+│   ├── libc v0.2.93 (*)
+│   └── winapi v0.3.9
+├── toml v0.5.7
+│   └── serde v1.0.125 (*)
+└── winapi v0.3.9
+[dev-dependencies]
+└── pretty_assertions v0.6.1
+    ├── ansi_term v0.11.0
+    │   └── winapi v0.3.9
+    ├── ctor v0.1.15 (proc-macro)
+    │   ├── quote v1.0.7 (*)
+    │   └── syn v1.0.65 (*)
+    ├── difference v2.0.0
+    └── output_vt100 v0.1.2
+        └── winapi v0.3.9
+
+build-manifest v0.1.0 (C:\Source\rust\src\tools\build-manifest)
+├── anyhow v1.0.34
+├── flate2 v1.0.16
+│   ├── cfg-if v0.1.10 (*)
+│   ├── crc32fast v1.2.0
+│   │   └── cfg-if v0.1.10 (*)
+│   ├── libc v0.2.93 (*)
+│   ├── libz-sys v1.1.2
+│   │   └── libc v0.2.93 (*)
+│   │   [build-dependencies]
+│   │   ├── cc v1.0.68 (*)
+│   │   ├── pkg-config v0.3.18
+│   │   └── vcpkg v0.2.10
+│   └── miniz_oxide v0.4.0
+│       └── adler v0.2.3
+├── hex v0.4.2
+├── num_cpus v1.13.0 (*)
+├── rayon v1.3.1
+│   ├── crossbeam-deque v0.7.3
+│   │   ├── crossbeam-epoch v0.8.2
+│   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   ├── crossbeam-utils v0.7.2
+│   │   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   │   └── lazy_static v1.4.0
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── autocfg v1.0.0
+│   │   │   ├── lazy_static v1.4.0
+│   │   │   ├── maybe-uninit v2.0.0
+│   │   │   ├── memoffset v0.5.5
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── autocfg v1.0.0
+│   │   │   └── scopeguard v1.1.0
+│   │   │   [build-dependencies]
+│   │   │   └── autocfg v1.0.0
+│   │   ├── crossbeam-utils v0.7.2 (*)
+│   │   └── maybe-uninit v2.0.0
+│   ├── either v1.6.0
+│   └── rayon-core v1.7.1
+│       ├── crossbeam-deque v0.7.3 (*)
+│       ├── crossbeam-queue v0.2.3
+│       │   ├── cfg-if v0.1.10 (*)
+│       │   ├── crossbeam-utils v0.7.2 (*)
+│       │   └── maybe-uninit v2.0.0
+│       ├── crossbeam-utils v0.7.2 (*)
+│       ├── lazy_static v1.4.0
+│       └── num_cpus v1.13.0 (*)
+│   [build-dependencies]
+│   └── autocfg v1.0.0
+├── serde v1.0.125 (*)
+├── serde_json v1.0.59 (*)
+├── sha2 v0.9.1
+│   ├── block-buffer v0.9.0
+│   │   └── generic-array v0.14.4
+│   │       └── typenum v1.12.0
+│   │       [build-dependencies]
+│   │       └── version_check v0.9.3
+│   ├── cfg-if v0.1.10 (*)
+│   ├── cpuid-bool v0.1.2
+│   ├── digest v0.9.0
+│   │   └── generic-array v0.14.4 (*)
+│   └── opaque-debug v0.3.0
+├── tar v0.4.35
+│   └── filetime v0.2.14 (*)
+└── toml v0.5.7 (*)
+
+build_helper v0.1.0 (C:\Source\rust\src\build_helper)
+
+cargo v0.55.0 (C:\Source\rust\src\tools\cargo)
+├── anyhow v1.0.34
+├── atty v0.2.14
+│   └── winapi v0.3.9
+├── bytesize v1.0.1
+├── cargo-platform v0.1.1 (C:\Source\rust\src\tools\cargo\crates\cargo-platform)
+│   └── serde v1.0.125 (*)
+├── cargo-util v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-util)
+│   ├── anyhow v1.0.34
+│   ├── crypto-hash v0.3.4
+│   │   ├── hex v0.3.2
+│   │   └── winapi v0.3.9
+│   ├── filetime v0.2.14 (*)
+│   ├── hex v0.4.2
+│   ├── jobserver v0.1.22
+│   ├── libc v0.2.93 (*)
+│   ├── log v0.4.14 (*)
+│   ├── miow v0.3.6
+│   │   ├── socket2 v0.3.19
+│   │   │   └── winapi v0.3.9
+│   │   └── winapi v0.3.9
+│   ├── same-file v1.0.6 (*)
+│   ├── shell-escape v0.1.5
+│   ├── tempfile v3.2.0
+│   │   ├── cfg-if v1.0.0
+│   │   ├── rand v0.8.3
+│   │   │   ├── rand_chacha v0.3.0
+│   │   │   │   ├── ppv-lite86 v0.2.8
+│   │   │   │   └── rand_core v0.6.2
+│   │   │   │       └── getrandom v0.2.0
+│   │   │   │           └── cfg-if v0.1.10 (*)
+│   │   │   └── rand_core v0.6.2 (*)
+│   │   ├── remove_dir_all v0.5.3
+│   │   │   └── winapi v0.3.9
+│   │   └── winapi v0.3.9
+│   ├── walkdir v2.3.1 (*)
+│   └── winapi v0.3.9
+├── clap v2.33.3
+│   ├── atty v0.2.14 (*)
+│   ├── bitflags v1.2.1
+│   ├── strsim v0.8.0
+│   ├── textwrap v0.11.0
+│   │   └── unicode-width v0.1.8 (*)
+│   ├── unicode-width v0.1.8 (*)
+│   ├── vec_map v0.8.2
+│   └── yaml-rust v0.3.5
+├── crates-io v0.33.0 (C:\Source\rust\src\tools\cargo\crates\crates-io)
+│   ├── anyhow v1.0.34
+│   ├── curl v0.4.36
+│   │   ├── curl-sys v0.4.42+curl-7.76.0
+│   │   │   ├── libc v0.2.93 (*)
+│   │   │   ├── libnghttp2-sys v0.1.4+1.41.0
+│   │   │   │   └── libc v0.2.93 (*)
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── cc v1.0.68 (*)
+│   │   │   ├── libz-sys v1.1.2 (*)
+│   │   │   └── winapi v0.3.9
+│   │   │   [build-dependencies]
+│   │   │   ├── cc v1.0.68 (*)
+│   │   │   ├── pkg-config v0.3.18
+│   │   │   └── vcpkg v0.2.10
+│   │   ├── libc v0.2.93 (*)
+│   │   ├── schannel v0.1.19
+│   │   │   ├── lazy_static v1.4.0
+│   │   │   └── winapi v0.3.9
+│   │   ├── socket2 v0.4.0
+│   │   │   └── winapi v0.3.9
+│   │   └── winapi v0.3.9
+│   ├── percent-encoding v2.1.0
+│   ├── serde v1.0.125 (*)
+│   ├── serde_json v1.0.59 (*)
+│   └── url v2.2.2
+│       ├── form_urlencoded v1.0.1
+│       │   ├── matches v0.1.8
+│       │   └── percent-encoding v2.1.0
+│       ├── idna v0.2.0
+│       │   ├── matches v0.1.8
+│       │   ├── unicode-bidi v0.3.4
+│       │   │   └── matches v0.1.8
+│       │   └── unicode-normalization v0.1.13
+│       │       └── tinyvec v0.3.4
+│       ├── matches v0.1.8
+│       ├── percent-encoding v2.1.0
+│       └── serde v1.0.125 (*)
+├── crossbeam-utils v0.8.3 (*)
+├── curl v0.4.36 (*)
+├── curl-sys v0.4.42+curl-7.76.0 (*)
+├── env_logger v0.8.1
+│   ├── atty v0.2.14 (*)
+│   ├── humantime v2.0.1
+│   ├── log v0.4.14 (*)
+│   ├── regex v1.4.3 (*)
+│   └── termcolor v1.1.0
+│       └── winapi-util v0.1.5 (*)
+├── filetime v0.2.14 (*)
+├── flate2 v1.0.16 (*)
+├── fwdansi v1.1.0
+│   ├── memchr v2.4.0
+│   └── termcolor v1.1.0 (*)
+├── git2 v0.13.17
+│   ├── bitflags v1.2.1
+│   ├── libc v0.2.93 (*)
+│   ├── libgit2-sys v0.12.18+1.1.0
+│   │   ├── libc v0.2.93 (*)
+│   │   ├── libssh2-sys v0.2.19
+│   │   │   ├── libc v0.2.93 (*)
+│   │   │   └── libz-sys v1.1.2 (*)
+│   │   │   [build-dependencies]
+│   │   │   ├── cc v1.0.68 (*)
+│   │   │   ├── pkg-config v0.3.18
+│   │   │   └── vcpkg v0.2.10
+│   │   └── libz-sys v1.1.2 (*)
+│   │   [build-dependencies]
+│   │   ├── cc v1.0.68 (*)
+│   │   └── pkg-config v0.3.18
+│   ├── log v0.4.14 (*)
+│   └── url v2.2.2 (*)
+├── git2-curl v0.14.1
+│   ├── curl v0.4.36 (*)
+│   ├── git2 v0.13.17 (*)
+│   ├── log v0.4.14 (*)
+│   └── url v2.2.2 (*)
+├── glob v0.3.0
+├── hex v0.4.2
+├── home v0.5.3
+│   └── winapi v0.3.9
+├── humantime v2.0.1
+├── ignore v0.4.17 (*)
+├── im-rc v15.0.0
+│   ├── bitmaps v2.1.0
+│   │   └── typenum v1.12.0
+│   ├── rand_core v0.5.1 (*)
+│   ├── rand_xoshiro v0.4.0
+│   │   └── rand_core v0.5.1 (*)
+│   ├── sized-chunks v0.6.4
+│   │   ├── bitmaps v2.1.0 (*)
+│   │   └── typenum v1.12.0
+│   └── typenum v1.12.0
+│   [build-dependencies]
+│   └── version_check v0.9.3
+├── itertools v0.10.0
+│   └── either v1.6.0
+├── jobserver v0.1.22
+├── lazy_static v1.4.0
+├── lazycell v1.3.0
+├── libc v0.2.93 (*)
+├── libgit2-sys v0.12.18+1.1.0 (*)
+├── log v0.4.14 (*)
+├── memchr v2.4.0
+├── num_cpus v1.13.0 (*)
+├── opener v0.4.1 (*)
+├── percent-encoding v2.1.0
+├── rand v0.8.3 (*)
+├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack)
+│   ├── byteorder v1.3.4
+│   ├── crossbeam-utils v0.8.3 (*)
+│   ├── libc v0.2.93 (*)
+│   ├── libz-sys v1.1.2 (*)
+│   ├── proc-macro2 v1.0.24 (*)
+│   ├── quote v1.0.7 (*)
+│   ├── rand_core v0.5.1 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── serde_json v1.0.59 (*)
+│   ├── smallvec v1.6.1
+│   ├── syn v1.0.65 (*)
+│   ├── url v2.2.2 (*)
+│   └── winapi v0.3.9
+├── rustfix v0.5.1
+│   ├── anyhow v1.0.34
+│   ├── log v0.4.14 (*)
+│   ├── serde v1.0.125 (*)
+│   └── serde_json v1.0.59 (*)
+├── semver v1.0.3
+│   └── serde v1.0.125 (*)
+├── serde v1.0.125 (*)
+├── serde_ignored v0.1.2
+│   └── serde v1.0.125 (*)
+├── serde_json v1.0.59 (*)
+├── shell-escape v0.1.5
+├── strip-ansi-escapes v0.1.0
+│   └── vte v0.3.3
+│       └── utf8parse v0.1.1
+├── tar v0.4.35 (*)
+├── tempfile v3.2.0 (*)
+├── termcolor v1.1.0 (*)
+├── toml v0.5.7 (*)
+├── unicode-width v0.1.8 (*)
+├── unicode-xid v0.2.1
+├── url v2.2.2 (*)
+├── walkdir v2.3.1 (*)
+└── winapi v0.3.9
+[build-dependencies]
+├── flate2 v1.0.16
+│   ├── cfg-if v0.1.10
+│   ├── crc32fast v1.2.0 (*)
+│   ├── libc v0.2.93
+│   └── libz-sys v1.1.2 (*)
+└── tar v0.4.35
+    └── filetime v0.2.14 (*)
+[dev-dependencies]
+├── cargo-test-macro v0.1.0 (proc-macro) (C:\Source\rust\src\tools\cargo\crates\cargo-test-macro)
+└── cargo-test-support v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-test-support)
+    ├── anyhow v1.0.34
+    ├── cargo-test-macro v0.1.0 (proc-macro) (C:\Source\rust\src\tools\cargo\crates\cargo-test-macro)
+    ├── cargo-util v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-util) (*)
+    ├── filetime v0.2.14 (*)
+    ├── flate2 v1.0.16 (*)
+    ├── git2 v0.13.17 (*)
+    ├── glob v0.3.0
+    ├── lazy_static v1.4.0
+    ├── remove_dir_all v0.5.3 (*)
+    ├── serde_json v1.0.59 (*)
+    ├── tar v0.4.35 (*)
+    ├── toml v0.5.7 (*)
+    └── url v2.2.2 (*)
+
+cargo-credential v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential)
+
+cargo-credential-1password v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential-1password)
+├── cargo-credential v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential)
+├── serde v1.0.125 (*)
+└── serde_json v1.0.59 (*)
+
+cargo-credential-macos-keychain v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential-macos-keychain)
+├── cargo-credential v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential)
+└── security-framework v2.0.0
+    ├── bitflags v1.2.1
+    ├── core-foundation v0.9.0
+    │   ├── core-foundation-sys v0.8.0
+    │   └── libc v0.2.93 (*)
+    ├── core-foundation-sys v0.8.0
+    ├── libc v0.2.93 (*)
+    └── security-framework-sys v2.0.0
+        ├── core-foundation-sys v0.8.0
+        └── libc v0.2.93 (*)
+
+cargo-credential-wincred v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential-wincred)
+├── cargo-credential v0.1.0 (C:\Source\rust\src\tools\cargo\crates\credential\cargo-credential)
+└── winapi v0.3.9
+
+cargo-miri v0.1.0 (C:\Source\rust\src\tools\miri\cargo-miri)
+├── directories v3.0.2
+│   └── dirs-sys v0.3.6
+│       └── winapi v0.3.9
+├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack) (*)
+├── rustc_version v0.3.3
+│   └── semver v0.11.0
+│       ├── semver-parser v0.10.2
+│       │   └── pest v2.1.3
+│       │       └── ucd-trie v0.1.3
+│       └── serde v1.0.125 (*)
+├── serde v1.0.125 (*)
+└── serde_json v1.0.59 (*)
+[build-dependencies]
+└── vergen v5.1.0
+    ├── anyhow v1.0.34
+    ├── chrono v0.4.19
+    │   ├── libc v0.2.93
+    │   ├── num-integer v0.1.43
+    │   │   └── num-traits v0.2.12
+    │   │       [build-dependencies]
+    │   │       └── autocfg v1.0.0
+    │   │   [build-dependencies]
+    │   │   └── autocfg v1.0.0
+    │   ├── num-traits v0.2.12 (*)
+    │   ├── time v0.1.43 (*)
+    │   └── winapi v0.3.9
+    ├── enum-iterator v0.6.0
+    │   └── enum-iterator-derive v0.6.0 (proc-macro)
+    │       ├── proc-macro2 v1.0.24 (*)
+    │       ├── quote v1.0.7 (*)
+    │       └── syn v1.0.65 (*)
+    ├── getset v0.1.1 (proc-macro)
+    │   ├── proc-macro-error v1.0.4 (*)
+    │   ├── proc-macro2 v1.0.24 (*)
+    │   ├── quote v1.0.7 (*)
+    │   └── syn v1.0.65 (*)
+    ├── git2 v0.13.17
+    │   ├── bitflags v1.2.1
+    │   ├── libc v0.2.93
+    │   ├── libgit2-sys v0.12.18+1.1.0
+    │   │   ├── libc v0.2.93
+    │   │   └── libz-sys v1.1.2 (*)
+    │   │   [build-dependencies]
+    │   │   ├── cc v1.0.68 (*)
+    │   │   └── pkg-config v0.3.18
+    │   ├── log v0.4.14
+    │   │   └── cfg-if v1.0.0
+    │   └── url v2.2.2
+    │       ├── form_urlencoded v1.0.1 (*)
+    │       ├── idna v0.2.0 (*)
+    │       ├── matches v0.1.8
+    │       └── percent-encoding v2.1.0
+    └── thiserror v1.0.20
+        └── thiserror-impl v1.0.20 (proc-macro)
+            ├── proc-macro2 v1.0.24 (*)
+            ├── quote v1.0.7 (*)
+            └── syn v1.0.65 (*)
+    [build-dependencies]
+    ├── chrono v0.4.19 (*)
+    └── rustversion v1.0.4 (proc-macro)
+
+cargo-platform v0.1.1 (C:\Source\rust\src\tools\cargo\crates\cargo-platform) (*)
+
+cargo-test-macro v0.1.0 (proc-macro) (C:\Source\rust\src\tools\cargo\crates\cargo-test-macro)
+
+cargo-test-support v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-test-support) (*)
+
+cargo-util v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-util) (*)
+
+cargotest2 v0.1.0 (C:\Source\rust\src\tools\cargotest)
+
+clippy v0.1.54 (C:\Source\rust\src\tools\clippy)
+├── clippy_lints v0.1.54 (C:\Source\rust\src\tools\clippy\clippy_lints)
+│   ├── cargo_metadata v0.12.0
+│   │   ├── semver v0.11.0 (*)
+│   │   ├── serde v1.0.125 (*)
+│   │   └── serde_json v1.0.59 (*)
+│   ├── clippy_utils v0.1.54 (C:\Source\rust\src\tools\clippy\clippy_utils)
+│   │   ├── if_chain v1.0.0
+│   │   ├── itertools v0.9.0
+│   │   │   └── either v1.6.0
+│   │   ├── regex-syntax v0.6.22
+│   │   ├── rustc-semver v1.1.0
+│   │   ├── serde v1.0.125 (*)
+│   │   └── unicode-normalization v0.1.13 (*)
+│   ├── if_chain v1.0.0
+│   ├── itertools v0.9.0 (*)
+│   ├── pulldown-cmark v0.8.0
+│   │   ├── bitflags v1.2.1
+│   │   ├── memchr v2.4.0
+│   │   └── unicase v2.6.0
+│   │       [build-dependencies]
+│   │       └── version_check v0.9.3
+│   ├── quine-mc_cluskey v0.2.4
+│   ├── regex-syntax v0.6.22
+│   ├── rustc-semver v1.1.0
+│   ├── semver v0.11.0 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── toml v0.5.7 (*)
+│   ├── unicode-normalization v0.1.13 (*)
+│   └── url v2.2.2 (*)
+├── rustc_tools_util v0.2.0 (C:\Source\rust\src\tools\clippy\rustc_tools_util)
+└── semver v0.11.0 (*)
+[build-dependencies]
+└── rustc_tools_util v0.2.0 (C:\Source\rust\src\tools\clippy\rustc_tools_util)
+[dev-dependencies]
+├── cargo_metadata v0.12.0 (*)
+├── compiletest_rs v0.6.0
+│   ├── diff v0.1.12
+│   ├── filetime v0.2.14 (*)
+│   ├── getopts v0.2.21 (*)
+│   ├── lazy_static v1.4.0
+│   ├── log v0.4.14 (*)
+│   ├── miow v0.3.6 (*)
+│   ├── regex v1.4.3 (*)
+│   ├── rustfix v0.5.1 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── serde_derive v1.0.125 (proc-macro) (*)
+│   ├── serde_json v1.0.59 (*)
+│   ├── tempfile v3.2.0 (*)
+│   ├── tester v0.9.0
+│   │   ├── cfg-if v1.0.0
+│   │   ├── getopts v0.2.21 (*)
+│   │   ├── num_cpus v1.13.0 (*)
+│   │   └── term v0.7.0
+│   │       ├── dirs-next v2.0.0
+│   │       │   ├── cfg-if v1.0.0
+│   │       │   └── dirs-sys-next v0.1.2
+│   │       │       └── winapi v0.3.9
+│   │       ├── rustversion v1.0.4 (proc-macro)
+│   │       └── winapi v0.3.9
+│   └── winapi v0.3.9
+├── derive-new v0.5.8 (proc-macro)
+│   ├── proc-macro2 v1.0.24 (*)
+│   ├── quote v1.0.7 (*)
+│   └── syn v1.0.65 (*)
+├── filetime v0.2.14 (*)
+├── quote v1.0.7 (*)
+├── regex v1.4.3 (*)
+├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack) (*)
+├── serde v1.0.125 (*)
+├── syn v1.0.65 (*)
+└── tester v0.9.0 (*)
+
+clippy_dev v0.0.1 (C:\Source\rust\src\tools\clippy\clippy_dev)
+├── bytecount v0.6.2
+├── clap v2.33.3 (*)
+├── itertools v0.9.0 (*)
+├── opener v0.4.1 (*)
+├── regex v1.4.3 (*)
+├── shell-escape v0.1.5
+└── walkdir v2.3.1 (*)
+
+clippy_lints v0.1.54 (C:\Source\rust\src\tools\clippy\clippy_lints) (*)
+
+clippy_utils v0.1.54 (C:\Source\rust\src\tools\clippy\clippy_utils) (*)
+
+compiletest v0.0.0 (C:\Source\rust\src\tools\compiletest)
+├── colored v2.0.0
+│   ├── atty v0.2.14 (*)
+│   ├── lazy_static v1.4.0
+│   └── winapi v0.3.9
+├── diff v0.1.12
+├── getopts v0.2.21 (*)
+├── glob v0.3.0
+├── lazy_static v1.4.0
+├── miow v0.3.6 (*)
+├── regex v1.4.3 (*)
+├── rustfix v0.5.1 (*)
+├── serde v1.0.125 (*)
+├── serde_json v1.0.59 (*)
+├── tracing v0.1.25
+│   ├── cfg-if v1.0.0
+│   ├── pin-project-lite v0.2.4
+│   ├── tracing-attributes v0.1.13 (proc-macro)
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   └── tracing-core v0.1.17
+│       └── lazy_static v1.4.0
+├── tracing-subscriber v0.2.16
+│   ├── ansi_term v0.12.1
+│   │   └── winapi v0.3.9
+│   ├── chrono v0.4.19 (*)
+│   ├── lazy_static v1.4.0
+│   ├── matchers v0.0.1
+│   │   └── regex-automata v0.1.9
+│   │       ├── byteorder v1.3.4
+│   │       └── regex-syntax v0.6.22
+│   ├── parking_lot v0.11.1
+│   │   ├── instant v0.1.6
+│   │   ├── lock_api v0.4.1
+│   │   │   └── scopeguard v1.1.0
+│   │   └── parking_lot_core v0.8.3
+│   │       ├── cfg-if v1.0.0
+│   │       ├── instant v0.1.6
+│   │       ├── smallvec v1.6.1
+│   │       └── winapi v0.3.9
+│   ├── regex v1.4.3 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── serde_json v1.0.59 (*)
+│   ├── sharded-slab v0.1.1
+│   │   └── lazy_static v1.4.0
+│   ├── smallvec v1.6.1
+│   ├── thread_local v1.0.1 (*)
+│   ├── tracing v0.1.25 (*)
+│   ├── tracing-core v0.1.17 (*)
+│   ├── tracing-log v0.1.2
+│   │   ├── lazy_static v1.4.0
+│   │   ├── log v0.4.14 (*)
+│   │   └── tracing-core v0.1.17 (*)
+│   └── tracing-serde v0.1.2
+│       ├── serde v1.0.125 (*)
+│       └── tracing-core v0.1.17 (*)
+├── unified-diff v0.2.1
+│   └── diff v0.1.12
+├── walkdir v2.3.1 (*)
+└── winapi v0.3.9
+
+core v0.0.0 (C:\Source\rust\library\core) (*)
+
+coverage_test_macros v0.0.0 (proc-macro) (C:\Source\rust\compiler\rustc_mir\src\transform\coverage\test_macros)
+
+crates-io v0.33.0 (C:\Source\rust\src\tools\cargo\crates\crates-io) (*)
+
+error_index_generator v0.0.0 (C:\Source\rust\src\tools\error_index_generator)
+└── rustdoc v0.0.0 (C:\Source\rust\src\librustdoc)
+    ├── arrayvec v0.7.0
+    ├── itertools v0.9.0 (*)
+    ├── minifier v0.0.41
+    │   └── macro-utils v0.1.3
+    ├── pulldown-cmark v0.8.0 (*)
+    ├── regex v1.4.3 (*)
+    ├── rustc-rayon v0.3.1
+    │   ├── crossbeam-deque v0.7.3 (*)
+    │   ├── either v1.6.0
+    │   └── rustc-rayon-core v0.3.1
+    │       ├── crossbeam-deque v0.7.3 (*)
+    │       ├── crossbeam-queue v0.2.3 (*)
+    │       ├── crossbeam-utils v0.7.2 (*)
+    │       ├── lazy_static v1.4.0
+    │       └── num_cpus v1.13.0 (*)
+    ├── rustdoc-json-types v0.1.0 (C:\Source\rust\src\rustdoc-json-types)
+    │   └── serde v1.0.125 (*)
+    │   [dev-dependencies]
+    │   └── serde_json v1.0.59 (*)
+    ├── serde v1.0.125 (*)
+    ├── serde_json v1.0.59 (*)
+    ├── smallvec v1.6.1
+    ├── tempfile v3.2.0 (*)
+    ├── tracing v0.1.25 (*)
+    ├── tracing-subscriber v0.2.16 (*)
+    └── tracing-tree v0.1.9
+        ├── ansi_term v0.12.1 (*)
+        ├── atty v0.2.14 (*)
+        ├── termcolor v1.1.0 (*)
+        ├── tracing v0.1.25 (*)
+        ├── tracing-log v0.1.2 (*)
+        └── tracing-subscriber v0.2.16 (*)
+    [dev-dependencies]
+    └── expect-test v1.0.1
+        ├── difference v2.0.0
+        └── once_cell v1.7.2
+[build-dependencies]
+└── walkdir v2.3.1 (*)
+
+expand-yaml-anchors v0.1.0 (C:\Source\rust\src\tools\expand-yaml-anchors)
+├── yaml-merge-keys v0.4.1
+│   ├── lazy_static v1.4.0
+│   ├── thiserror v1.0.20 (*)
+│   └── yaml-rust v0.4.4
+│       └── linked-hash-map v0.5.3
+└── yaml-rust v0.4.4 (*)
+
+installer v0.0.0 (C:\Source\rust\src\tools\rust-installer)
+├── anyhow v1.0.34
+├── clap v2.33.3 (*)
+├── flate2 v1.0.16 (*)
+├── lazy_static v1.4.0
+├── num_cpus v1.13.0 (*)
+├── rayon v1.3.1 (*)
+├── remove_dir_all v0.5.3 (*)
+├── tar v0.4.35 (*)
+├── walkdir v2.3.1 (*)
+├── winapi v0.3.9
+└── xz2 v0.1.6
+    └── lzma-sys v0.1.16
+        └── libc v0.2.93 (*)
+        [build-dependencies]
+        ├── cc v1.0.68 (*)
+        └── pkg-config v0.3.18
+
+jsondocck v0.1.0 (C:\Source\rust\src\tools\jsondocck)
+├── fs-err v2.5.0
+├── getopts v0.2.21 (*)
+├── jsonpath_lib v0.2.6
+│   ├── array_tool v1.0.3
+│   ├── env_logger v0.7.1
+│   │   ├── atty v0.2.14 (*)
+│   │   ├── humantime v1.3.0
+│   │   │   └── quick-error v1.2.3
+│   │   ├── log v0.4.14 (*)
+│   │   ├── regex v1.4.3 (*)
+│   │   └── termcolor v1.1.0 (*)
+│   ├── log v0.4.14 (*)
+│   ├── serde v1.0.125 (*)
+│   └── serde_json v1.0.59 (*)
+├── once_cell v1.7.2
+├── regex v1.4.3 (*)
+├── serde_json v1.0.59 (*)
+└── shlex v1.0.0
+
+linkchecker v0.1.0 (C:\Source\rust\src\tools\linkchecker)
+├── once_cell v1.7.2
+└── regex v1.4.3 (*)
+
+lint-docs v0.1.0 (C:\Source\rust\src\tools\lint-docs)
+├── serde_json v1.0.59 (*)
+├── tempfile v3.2.0 (*)
+└── walkdir v2.3.1 (*)
+
+miri v0.1.0 (C:\Source\rust\src\tools\miri)
+├── env_logger v0.8.1 (*)
+├── getrandom v0.2.0 (*)
+├── hex v0.4.2
+├── log v0.4.14 (*)
+├── measureme v9.1.2
+│   ├── log v0.4.14 (*)
+│   ├── parking_lot v0.11.1 (*)
+│   ├── rustc-hash v1.1.0
+│   └── smallvec v1.6.1
+├── rand v0.8.3 (*)
+├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack) (*)
+├── shell-escape v0.1.5
+└── smallvec v1.6.1
+[dev-dependencies]
+├── colored v2.0.0 (*)
+├── compiletest_rs v0.6.0 (*)
+└── rustc_version v0.3.3 (*)
+
+panic_abort v0.0.0 (C:\Source\rust\library\panic_abort) (*)
+
+panic_unwind v0.0.0 (C:\Source\rust\library\panic_unwind) (*)
+
+proc_macro v0.0.0 (C:\Source\rust\library\proc_macro)
+└── std v0.0.0 (C:\Source\rust\library\std) (*)
+
+profiler_builtins v0.0.0 (C:\Source\rust\library\profiler_builtins)
+├── compiler_builtins v0.1.45 (*)
+└── core v0.0.0 (C:\Source\rust\library\core) (*)
+[build-dependencies]
+└── cc v1.0.68 (*)
+
+remote-test-client v0.1.0 (C:\Source\rust\src\tools\remote-test-client)
+
+remote-test-server v0.1.0 (C:\Source\rust\src\tools\remote-test-server)
+
+rls v1.41.0 (C:\Source\rust\src\tools\rls)
+├── anyhow v1.0.34
+├── cargo v0.55.0 (C:\Source\rust\src\tools\cargo) (*)
+├── cargo-util v0.1.0 (C:\Source\rust\src\tools\cargo\crates\cargo-util) (*)
+├── cargo_metadata v0.12.0 (*)
+├── crossbeam-channel v0.5.0
+│   ├── cfg-if v1.0.0
+│   └── crossbeam-utils v0.8.3 (*)
+├── env_logger v0.7.1 (*)
+├── heck v0.3.1
+│   └── unicode-segmentation v1.6.0
+├── home v0.5.3 (*)
+├── itertools v0.9.0 (*)
+├── jsonrpc-core v17.0.0
+│   ├── futures v0.3.12
+│   │   ├── futures-channel v0.3.12
+│   │   │   ├── futures-core v0.3.12
+│   │   │   └── futures-sink v0.3.12
+│   │   ├── futures-core v0.3.12
+│   │   ├── futures-executor v0.3.12
+│   │   │   ├── futures-core v0.3.12
+│   │   │   ├── futures-task v0.3.12
+│   │   │   │   └── once_cell v1.7.2
+│   │   │   ├── futures-util v0.3.12
+│   │   │   │   ├── futures v0.1.29
+│   │   │   │   ├── futures-channel v0.3.12 (*)
+│   │   │   │   ├── futures-core v0.3.12
+│   │   │   │   ├── futures-io v0.3.12
+│   │   │   │   ├── futures-macro v0.3.12 (proc-macro)
+│   │   │   │   │   ├── proc-macro-hack v0.5.19 (proc-macro)
+│   │   │   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │   │   │   │   ├── quote v1.0.7 (*)
+│   │   │   │   │   └── syn v1.0.65 (*)
+│   │   │   │   ├── futures-sink v0.3.12
+│   │   │   │   ├── futures-task v0.3.12 (*)
+│   │   │   │   ├── memchr v2.4.0
+│   │   │   │   ├── pin-project-lite v0.2.4
+│   │   │   │   ├── pin-utils v0.1.0
+│   │   │   │   ├── proc-macro-hack v0.5.19 (proc-macro)
+│   │   │   │   ├── proc-macro-nested v0.1.7
+│   │   │   │   └── slab v0.4.2
+│   │   │   └── num_cpus v1.13.0 (*)
+│   │   ├── futures-io v0.3.12
+│   │   ├── futures-sink v0.3.12
+│   │   ├── futures-task v0.3.12 (*)
+│   │   └── futures-util v0.3.12 (*)
+│   ├── log v0.4.14 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── serde_derive v1.0.125 (proc-macro) (*)
+│   └── serde_json v1.0.59 (*)
+├── lazy_static v1.4.0
+├── log v0.4.14 (*)
+├── lsp-types v0.60.0
+│   ├── bitflags v1.2.1
+│   ├── serde v1.0.125 (*)
+│   ├── serde_json v1.0.59 (*)
+│   ├── serde_repr v0.1.6 (proc-macro)
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   └── url v2.2.2 (*)
+├── num_cpus v1.13.0 (*)
+├── ordslice v0.3.0
+├── racer v2.1.48
+│   ├── bitflags v1.2.1
+│   ├── clap v2.33.3 (*)
+│   ├── derive_more v0.99.9 (proc-macro)
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   ├── env_logger v0.7.1 (*)
+│   ├── humantime v2.0.1
+│   ├── lazy_static v1.4.0
+│   ├── log v0.4.14 (*)
+│   ├── rls-span v0.5.3
+│   │   └── serde v1.0.125 (*)
+│   ├── rustc-ap-rustc_ast v722.0.0
+│   │   ├── bitflags v1.2.1
+│   │   ├── rustc-ap-rustc_data_structures v722.0.0
+│   │   │   ├── arrayvec v0.7.0
+│   │   │   ├── bitflags v1.2.1
+│   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   ├── crossbeam-utils v0.8.3 (*)
+│   │   │   ├── ena v0.14.0
+│   │   │   │   └── log v0.4.14 (*)
+│   │   │   ├── indexmap v1.6.0 (*)
+│   │   │   ├── jobserver v0.1.22
+│   │   │   ├── libc v0.2.93 (*)
+│   │   │   ├── measureme v9.1.2 (*)
+│   │   │   ├── memmap2 v0.2.1
+│   │   │   ├── parking_lot v0.11.1 (*)
+│   │   │   ├── rustc-ap-rustc_graphviz v722.0.0
+│   │   │   ├── rustc-ap-rustc_index v722.0.0
+│   │   │   │   ├── arrayvec v0.7.0
+│   │   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro)
+│   │   │   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │   │   │   │   ├── quote v1.0.7 (*)
+│   │   │   │   │   ├── syn v1.0.65 (*)
+│   │   │   │   │   └── synstructure v0.12.4
+│   │   │   │   │       ├── proc-macro2 v1.0.24 (*)
+│   │   │   │   │       ├── quote v1.0.7 (*)
+│   │   │   │   │       ├── syn v1.0.65 (*)
+│   │   │   │   │       └── unicode-xid v0.2.1
+│   │   │   │   └── rustc-ap-rustc_serialize v722.0.0
+│   │   │   │       ├── indexmap v1.6.0 (*)
+│   │   │   │       └── smallvec v1.6.1
+│   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   │   ├── rustc-hash v1.1.0
+│   │   │   ├── rustc-rayon v0.3.1 (*)
+│   │   │   ├── rustc-rayon-core v0.3.1 (*)
+│   │   │   ├── smallvec v1.6.1
+│   │   │   ├── stable_deref_trait v1.2.0
+│   │   │   ├── stacker v0.1.12
+│   │   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   │   ├── libc v0.2.93 (*)
+│   │   │   │   ├── psm v0.1.11
+│   │   │   │   │   [build-dependencies]
+│   │   │   │   │   └── cc v1.0.68 (*)
+│   │   │   │   └── winapi v0.3.9
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── cc v1.0.68 (*)
+│   │   │   ├── tempfile v3.2.0 (*)
+│   │   │   ├── tracing v0.1.25 (*)
+│   │   │   └── winapi v0.3.9
+│   │   ├── rustc-ap-rustc_index v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_lexer v722.0.0
+│   │   │   └── unicode-xid v0.2.1
+│   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_span v722.0.0
+│   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   ├── md-5 v0.9.1
+│   │   │   │   ├── block-buffer v0.9.0 (*)
+│   │   │   │   ├── digest v0.9.0 (*)
+│   │   │   │   └── opaque-debug v0.3.0
+│   │   │   ├── rustc-ap-rustc_arena v722.0.0
+│   │   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   │   └── smallvec v1.6.1
+│   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_index v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   │   ├── scoped-tls v1.0.0
+│   │   │   ├── sha-1 v0.9.1
+│   │   │   │   ├── block-buffer v0.9.0 (*)
+│   │   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   │   ├── cpuid-bool v0.1.2
+│   │   │   │   ├── digest v0.9.0 (*)
+│   │   │   │   └── opaque-debug v0.3.0
+│   │   │   ├── sha2 v0.9.1 (*)
+│   │   │   ├── tracing v0.1.25 (*)
+│   │   │   └── unicode-width v0.1.8 (*)
+│   │   ├── smallvec v1.6.1
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc-ap-rustc_ast_pretty v722.0.0
+│   │   ├── rustc-ap-rustc_ast v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   ├── rustc-ap-rustc_errors v722.0.0
+│   │   ├── annotate-snippets v0.8.0
+│   │   │   └── yansi-term v0.1.2
+│   │   │       └── winapi v0.3.9
+│   │   ├── atty v0.2.14 (*)
+│   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_lint_defs v722.0.0
+│   │   │   ├── rustc-ap-rustc_ast v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_target v722.0.0
+│   │   │   │   ├── bitflags v1.2.1
+│   │   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   │   ├── rustc-ap-rustc_index v722.0.0 (*)
+│   │   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   │   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   │   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   │   │   └── tracing v0.1.25 (*)
+│   │   │   └── tracing v0.1.25 (*)
+│   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   ├── termcolor v1.1.0 (*)
+│   │   ├── termize v0.1.1
+│   │   │   └── winapi v0.3.9
+│   │   ├── tracing v0.1.25 (*)
+│   │   ├── unicode-width v0.1.8 (*)
+│   │   └── winapi v0.3.9
+│   ├── rustc-ap-rustc_parse v722.0.0
+│   │   ├── bitflags v1.2.1
+│   │   ├── rustc-ap-rustc_ast v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_ast_pretty v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_errors v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_feature v722.0.0
+│   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   └── rustc-ap-rustc_span v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_lexer v722.0.0 (*)
+│   │   ├── rustc-ap-rustc_session v722.0.0
+│   │   │   ├── bitflags v1.2.1
+│   │   │   ├── getopts v0.2.21 (*)
+│   │   │   ├── num_cpus v1.13.0 (*)
+│   │   │   ├── rustc-ap-rustc_ast v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_data_structures v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_errors v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_feature v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_fs_util v722.0.0
+│   │   │   ├── rustc-ap-rustc_lint_defs v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_macros v722.0.0 (proc-macro) (*)
+│   │   │   ├── rustc-ap-rustc_serialize v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   │   ├── rustc-ap-rustc_target v722.0.0 (*)
+│   │   │   └── tracing v0.1.25 (*)
+│   │   ├── rustc-ap-rustc_span v722.0.0 (*)
+│   │   ├── smallvec v1.6.1
+│   │   ├── tracing v0.1.25 (*)
+│   │   └── unicode-normalization v0.1.13 (*)
+│   ├── rustc-ap-rustc_session v722.0.0 (*)
+│   └── rustc-ap-rustc_span v722.0.0 (*)
+├── rand v0.7.3 (*)
+├── rayon v1.3.1 (*)
+├── regex v1.4.3 (*)
+├── rls-analysis v0.18.2 (C:\Source\rust\src\tools\rls\rls-analysis)
+│   ├── derive-new v0.5.8 (proc-macro) (*)
+│   ├── fst v0.4.5
+│   ├── itertools v0.9.0 (*)
+│   ├── json v0.12.4
+│   ├── log v0.4.14 (*)
+│   ├── rls-data v0.19.1
+│   │   ├── rls-span v0.5.3 (*)
+│   │   └── serde v1.0.125 (*)
+│   ├── rls-span v0.5.3 (*)
+│   ├── serde v1.0.125 (*)
+│   └── serde_json v1.0.59 (*)
+│   [dev-dependencies]
+│   ├── env_logger v0.7.1 (*)
+│   └── lazy_static v1.4.0
+├── rls-data v0.19.1 (*)
+├── rls-ipc v0.1.0 (C:\Source\rust\src\tools\rls\rls-ipc)
+│   ├── jsonrpc-core v17.0.0 (*)
+│   ├── jsonrpc-core-client v17.0.0
+│   │   ├── futures v0.3.12 (*)
+│   │   └── jsonrpc-client-transports v17.0.0
+│   │       ├── derive_more v0.99.9 (proc-macro) (*)
+│   │       ├── futures v0.3.12 (*)
+│   │       ├── jsonrpc-core v17.0.0 (*)
+│   │       ├── jsonrpc-pubsub v17.0.0
+│   │       │   ├── futures v0.3.12 (*)
+│   │       │   ├── jsonrpc-core v17.0.0 (*)
+│   │       │   ├── lazy_static v1.4.0
+│   │       │   ├── log v0.4.14 (*)
+│   │       │   ├── parking_lot v0.11.1 (*)
+│   │       │   ├── rand v0.7.3 (*)
+│   │       │   └── serde v1.0.125 (*)
+│   │       ├── jsonrpc-server-utils v17.0.0
+│   │       │   ├── bytes v0.5.6
+│   │       │   ├── futures v0.3.12 (*)
+│   │       │   ├── globset v0.4.5 (*)
+│   │       │   ├── jsonrpc-core v17.0.0 (*)
+│   │       │   ├── lazy_static v1.4.0
+│   │       │   ├── log v0.4.14 (*)
+│   │       │   ├── tokio v0.2.24
+│   │       │   │   ├── bytes v0.5.6
+│   │       │   │   ├── futures-core v0.3.12
+│   │       │   │   ├── iovec v0.1.4
+│   │       │   │   ├── lazy_static v1.4.0
+│   │       │   │   ├── memchr v2.4.0
+│   │       │   │   ├── mio v0.6.22
+│   │       │   │   │   ├── cfg-if v0.1.10 (*)
+│   │       │   │   │   ├── iovec v0.1.4
+│   │       │   │   │   ├── kernel32-sys v0.2.2
+│   │       │   │   │   │   └── winapi v0.2.8
+│   │       │   │   │   │   [build-dependencies]
+│   │       │   │   │   │   └── winapi-build v0.1.1
+│   │       │   │   │   ├── log v0.4.14 (*)
+│   │       │   │   │   ├── miow v0.2.2
+│   │       │   │   │   │   ├── kernel32-sys v0.2.2 (*)
+│   │       │   │   │   │   ├── net2 v0.2.36
+│   │       │   │   │   │   │   ├── cfg-if v0.1.10 (*)
+│   │       │   │   │   │   │   └── winapi v0.3.9
+│   │       │   │   │   │   ├── winapi v0.2.8
+│   │       │   │   │   │   └── ws2_32-sys v0.2.1
+│   │       │   │   │   │       └── winapi v0.2.8
+│   │       │   │   │   │       [build-dependencies]
+│   │       │   │   │   │       └── winapi-build v0.1.1
+│   │       │   │   │   ├── net2 v0.2.36 (*)
+│   │       │   │   │   ├── slab v0.4.2
+│   │       │   │   │   └── winapi v0.2.8
+│   │       │   │   ├── mio-named-pipes v0.1.7
+│   │       │   │   │   ├── log v0.4.14 (*)
+│   │       │   │   │   ├── mio v0.6.22 (*)
+│   │       │   │   │   ├── miow v0.3.6 (*)
+│   │       │   │   │   └── winapi v0.3.9
+│   │       │   │   ├── num_cpus v1.13.0 (*)
+│   │       │   │   ├── pin-project-lite v0.1.11
+│   │       │   │   ├── slab v0.4.2
+│   │       │   │   ├── tokio-macros v0.2.6 (proc-macro)
+│   │       │   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │       │   │   │   ├── quote v1.0.7 (*)
+│   │       │   │   │   └── syn v1.0.65 (*)
+│   │       │   │   └── winapi v0.3.9
+│   │       │   ├── tokio-util v0.3.1
+│   │       │   │   ├── bytes v0.5.6
+│   │       │   │   ├── futures-core v0.3.12
+│   │       │   │   ├── futures-sink v0.3.12
+│   │       │   │   ├── log v0.4.14 (*)
+│   │       │   │   ├── pin-project-lite v0.1.11
+│   │       │   │   └── tokio v0.2.24 (*)
+│   │       │   └── unicase v2.6.0 (*)
+│   │       ├── log v0.4.14 (*)
+│   │       ├── parity-tokio-ipc v0.8.0
+│   │       │   ├── futures v0.3.12 (*)
+│   │       │   ├── libc v0.2.93 (*)
+│   │       │   ├── log v0.4.14 (*)
+│   │       │   ├── mio-named-pipes v0.1.7 (*)
+│   │       │   ├── miow v0.3.6 (*)
+│   │       │   ├── rand v0.7.3 (*)
+│   │       │   ├── tokio v0.2.24 (*)
+│   │       │   └── winapi v0.3.9
+│   │       ├── serde v1.0.125 (*)
+│   │       ├── serde_json v1.0.59 (*)
+│   │       ├── tokio v0.2.24 (*)
+│   │       └── url v1.7.2
+│   │           ├── idna v0.1.5
+│   │           │   ├── matches v0.1.8
+│   │           │   ├── unicode-bidi v0.3.4 (*)
+│   │           │   └── unicode-normalization v0.1.13 (*)
+│   │           ├── matches v0.1.8
+│   │           └── percent-encoding v1.0.1
+│   ├── jsonrpc-derive v17.0.0 (proc-macro)
+│   │   ├── proc-macro-crate v0.1.5
+│   │   │   └── toml v0.5.7 (*)
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   ├── jsonrpc-ipc-server v17.0.1
+│   │   ├── futures v0.3.12 (*)
+│   │   ├── jsonrpc-core v17.0.0 (*)
+│   │   ├── jsonrpc-server-utils v17.0.0 (*)
+│   │   ├── log v0.4.14 (*)
+│   │   ├── parity-tokio-ipc v0.8.0 (*)
+│   │   ├── parking_lot v0.11.1 (*)
+│   │   └── tower-service v0.3.1
+│   ├── rls-data v0.19.1 (*)
+│   └── serde v1.0.125 (*)
+├── rls-rustc v0.6.0 (C:\Source\rust\src\tools\rls\rls-rustc)
+│   ├── env_logger v0.7.1 (*)
+│   ├── futures v0.3.12 (*)
+│   ├── log v0.4.14 (*)
+│   ├── rand v0.7.3 (*)
+│   ├── rls-data v0.19.1 (*)
+│   ├── rls-ipc v0.1.0 (C:\Source\rust\src\tools\rls\rls-ipc) (*)
+│   ├── serde v1.0.125 (*)
+│   └── tokio v0.2.24 (*)
+├── rls-span v0.5.3 (*)
+├── rls-vfs v0.8.0
+│   ├── log v0.4.14 (*)
+│   └── rls-span v0.5.3 (*)
+├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack) (*)
+├── rustc_tools_util v0.2.0
+├── rustfmt-nightly v1.4.37 (C:\Source\rust\src\tools\rustfmt)
+│   ├── annotate-snippets v0.8.0 (*)
+│   ├── anyhow v1.0.34
+│   ├── bytecount v0.6.2
+│   ├── cargo_metadata v0.8.2
+│   │   ├── semver v0.9.0
+│   │   │   ├── semver-parser v0.7.0
+│   │   │   └── serde v1.0.125 (*)
+│   │   ├── serde v1.0.125 (*)
+│   │   ├── serde_derive v1.0.125 (proc-macro) (*)
+│   │   └── serde_json v1.0.59 (*)
+│   ├── derive-new v0.5.8 (proc-macro) (*)
+│   ├── diff v0.1.12
+│   ├── dirs v2.0.2
+│   │   ├── cfg-if v0.1.10 (*)
+│   │   └── dirs-sys v0.3.6 (*)
+│   ├── env_logger v0.6.2
+│   │   ├── atty v0.2.14 (*)
+│   │   ├── humantime v1.3.0 (*)
+│   │   ├── log v0.4.14 (*)
+│   │   ├── regex v1.4.3 (*)
+│   │   └── termcolor v1.1.0 (*)
+│   ├── getopts v0.2.21 (*)
+│   ├── ignore v0.4.17 (*)
+│   ├── itertools v0.8.2
+│   │   └── either v1.6.0
+│   ├── lazy_static v1.4.0
+│   ├── log v0.4.14 (*)
+│   ├── regex v1.4.3 (*)
+│   ├── rustc-workspace-hack v1.0.0 (C:\Source\rust\src\tools\rustc-workspace-hack) (*)
+│   ├── rustfmt-config_proc_macro v0.2.0 (proc-macro) (C:\Source\rust\src\tools\rustfmt\config_proc_macro)
+│   │   ├── proc-macro2 v1.0.24 (*)
+│   │   ├── quote v1.0.7 (*)
+│   │   └── syn v1.0.65 (*)
+│   │   [dev-dependencies]
+│   │   └── serde v1.0.125 (*)
+│   ├── serde v1.0.125 (*)
+│   ├── serde_json v1.0.59 (*)
+│   ├── structopt v0.3.16
+│   │   ├── clap v2.33.3 (*)
+│   │   ├── lazy_static v1.4.0
+│   │   └── structopt-derive v0.4.9 (proc-macro)
+│   │       ├── heck v0.3.1 (*)
+│   │       ├── proc-macro-error v1.0.4 (*)
+│   │       ├── proc-macro2 v1.0.24 (*)
+│   │       ├── quote v1.0.7 (*)
+│   │       └── syn v1.0.65 (*)
+│   ├── term v0.6.1
+│   │   ├── dirs v2.0.2 (*)
+│   │   └── winapi v0.3.9
+│   ├── thiserror v1.0.20 (*)
+│   ├── toml v0.5.7 (*)
+│   ├── unicode-segmentation v1.6.0
+│   ├── unicode-width v0.1.8 (*)
+│   └── unicode_categories v0.1.1
+├── serde v1.0.125 (*)
+├── serde_derive v1.0.125 (proc-macro) (*)
+├── serde_ignored v0.1.2 (*)
+├── serde_json v1.0.59 (*)
+├── toml v0.5.7 (*)
+├── url v2.2.2 (*)
+└── walkdir v2.3.1 (*)
+[build-dependencies]
+└── rustc_tools_util v0.2.0
+[dev-dependencies]
+├── difference v2.0.0
+├── futures v0.3.12 (*)
+├── lsp-codec v0.2.0
+│   ├── bytes v0.5.6
+│   ├── serde_json v1.0.59 (*)
+│   └── tokio-util v0.3.1 (*)
+├── tempfile v3.2.0 (*)
+├── tokio v0.2.24 (*)
+└── tokio-util v0.3.1 (*)
+
+rls-analysis v0.18.2 (C:\Source\rust\src\tools\rls\rls-analysis) (*)
+
+rls-ipc v0.1.0 (C:\Source\rust\src\tools\rls\rls-ipc) (*)
+
+rls-rustc v0.6.0 (C:\Source\rust\src\tools\rls\rls-rustc) (*)
+
+rust-demangler v0.0.1 (C:\Source\rust\src\tools\rust-demangler)
+├── regex v1.4.3 (*)
+└── rustc-demangle v0.1.18 (*)
+
+rustbook v0.1.0 (C:\Source\rust\src\tools\rustbook)
+├── clap v2.33.3 (*)
+├── env_logger v0.7.1 (*)
+└── mdbook v0.4.7
+    ├── ammonia v3.1.0
+    │   ├── html5ever v0.25.1
+    │   │   ├── log v0.4.14 (*)
+    │   │   ├── mac v0.1.1
+    │   │   └── markup5ever v0.10.0
+    │   │       ├── log v0.4.14 (*)
+    │   │       ├── phf v0.8.0
+    │   │       │   └── phf_shared v0.8.0
+    │   │       │       └── siphasher v0.3.3
+    │   │       ├── string_cache v0.8.0
+    │   │       │   ├── lazy_static v1.4.0
+    │   │       │   ├── new_debug_unreachable v1.0.4
+    │   │       │   ├── phf_shared v0.8.0 (*)
+    │   │       │   ├── precomputed-hash v0.1.1
+    │   │       │   └── serde v1.0.125 (*)
+    │   │       └── tendril v0.4.1
+    │   │           ├── futf v0.1.4
+    │   │           │   ├── mac v0.1.1
+    │   │           │   └── new_debug_unreachable v1.0.4
+    │   │           ├── mac v0.1.1
+    │   │           └── utf-8 v0.7.5
+    │   │       [build-dependencies]
+    │   │       ├── phf_codegen v0.8.0
+    │   │       │   ├── phf_generator v0.8.0
+    │   │       │   │   ├── phf_shared v0.8.0 (*)
+    │   │       │   │   └── rand v0.7.3
+    │   │       │   │       ├── getrandom v0.1.14 (*)
+    │   │       │   │       ├── rand_chacha v0.2.2 (*)
+    │   │       │   │       ├── rand_core v0.5.1 (*)
+    │   │       │   │       └── rand_pcg v0.2.1
+    │   │       │   │           └── rand_core v0.5.1 (*)
+    │   │       │   └── phf_shared v0.8.0 (*)
+    │   │       ├── serde v1.0.125 (*)
+    │   │       ├── serde_derive v1.0.125 (proc-macro) (*)
+    │   │       ├── serde_json v1.0.59
+    │   │       │   ├── itoa v0.4.6
+    │   │       │   ├── ryu v1.0.5
+    │   │       │   └── serde v1.0.125 (*)
+    │   │       └── string_cache_codegen v0.5.1
+    │   │           ├── phf_generator v0.8.0 (*)
+    │   │           ├── phf_shared v0.8.0 (*)
+    │   │           ├── proc-macro2 v1.0.24 (*)
+    │   │           └── quote v1.0.7 (*)
+    │   │   [build-dependencies]
+    │   │   ├── proc-macro2 v1.0.24 (*)
+    │   │   ├── quote v1.0.7 (*)
+    │   │   └── syn v1.0.65 (*)
+    │   ├── lazy_static v1.4.0
+    │   ├── maplit v1.0.2
+    │   ├── markup5ever_rcdom v0.1.0
+    │   │   ├── html5ever v0.25.1 (*)
+    │   │   ├── markup5ever v0.10.0 (*)
+    │   │   ├── tendril v0.4.1 (*)
+    │   │   └── xml5ever v0.16.1
+    │   │       ├── log v0.4.14 (*)
+    │   │       ├── mac v0.1.1
+    │   │       ├── markup5ever v0.10.0 (*)
+    │   │       └── time v0.1.43 (*)
+    │   ├── matches v0.1.8
+    │   ├── tendril v0.4.1 (*)
+    │   └── url v2.2.2 (*)
+    ├── anyhow v1.0.34
+    ├── chrono v0.4.19 (*)
+    ├── clap v2.33.3 (*)
+    ├── elasticlunr-rs v2.3.9
+    │   ├── lazy_static v1.4.0
+    │   ├── regex v1.4.3 (*)
+    │   ├── serde v1.0.125 (*)
+    │   ├── serde_derive v1.0.125 (proc-macro) (*)
+    │   ├── serde_json v1.0.59 (*)
+    │   ├── strum v0.18.0
+    │   └── strum_macros v0.18.0 (proc-macro)
+    │       ├── heck v0.3.1 (*)
+    │       ├── proc-macro2 v1.0.24 (*)
+    │       ├── quote v1.0.7 (*)
+    │       └── syn v1.0.65 (*)
+    ├── env_logger v0.7.1 (*)
+    ├── handlebars v3.4.0
+    │   ├── log v0.4.14 (*)
+    │   ├── pest v2.1.3 (*)
+    │   ├── pest_derive v2.1.0 (proc-macro)
+    │   │   ├── pest v2.1.3 (*)
+    │   │   └── pest_generator v2.1.3
+    │   │       ├── pest v2.1.3 (*)
+    │   │       ├── pest_meta v2.1.3
+    │   │       │   ├── maplit v1.0.2
+    │   │       │   └── pest v2.1.3 (*)
+    │   │       │   [build-dependencies]
+    │   │       │   └── sha-1 v0.8.2
+    │   │       │       ├── block-buffer v0.7.3
+    │   │       │       │   ├── block-padding v0.1.5
+    │   │       │       │   │   └── byte-tools v0.3.1
+    │   │       │       │   ├── byte-tools v0.3.1
+    │   │       │       │   ├── byteorder v1.3.4
+    │   │       │       │   └── generic-array v0.12.4
+    │   │       │       │       └── typenum v1.12.0
+    │   │       │       ├── digest v0.8.1
+    │   │       │       │   └── generic-array v0.12.4 (*)
+    │   │       │       ├── fake-simd v0.1.2
+    │   │       │       └── opaque-debug v0.2.3
+    │   │       ├── proc-macro2 v1.0.24 (*)
+    │   │       ├── quote v1.0.7 (*)
+    │   │       └── syn v1.0.65 (*)
+    │   ├── quick-error v2.0.0
+    │   ├── serde v1.0.125 (*)
+    │   └── serde_json v1.0.59 (*)
+    ├── lazy_static v1.4.0
+    ├── log v0.4.14 (*)
+    ├── memchr v2.4.0
+    ├── open v1.4.0
+    │   └── winapi v0.3.9
+    ├── pulldown-cmark v0.7.2
+    │   ├── bitflags v1.2.1
+    │   ├── getopts v0.2.21 (*)
+    │   ├── memchr v2.4.0
+    │   └── unicase v2.6.0 (*)
+    ├── regex v1.4.3 (*)
+    ├── serde v1.0.125 (*)
+    ├── serde_derive v1.0.125 (proc-macro) (*)
+    ├── serde_json v1.0.59 (*)
+    ├── shlex v1.0.0
+    ├── tempfile v3.2.0 (*)
+    └── toml v0.5.7 (*)
+
+rustc-main v0.0.0 (C:\Source\rust\compiler\rustc)
+├── rustc_codegen_ssa v0.0.0 (C:\Source\rust\compiler\rustc_codegen_ssa)
+│   ├── bitflags v1.2.1
+│   ├── cc v1.0.68
+│   ├── itertools v0.9.0 (*)
+│   ├── jobserver v0.1.22
+│   ├── libc v0.2.93 (*)
+│   ├── object v0.25.2
+│   │   ├── crc32fast v1.2.0 (*)
+│   │   ├── indexmap v1.6.0 (*)
+│   │   └── memchr v2.4.0
+│   ├── pathdiff v0.2.0
+│   ├── rustc_apfloat v0.0.0 (C:\Source\rust\compiler\rustc_apfloat)
+│   │   ├── bitflags v1.2.1
+│   │   └── smallvec v1.6.1
+│   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast)
+│   │   ├── bitflags v1.2.1
+│   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures)
+│   │   │   ├── arrayvec v0.7.0
+│   │   │   ├── bitflags v1.2.1
+│   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   ├── crossbeam-utils v0.8.3 (*)
+│   │   │   ├── ena v0.14.0 (*)
+│   │   │   ├── indexmap v1.6.0 (*)
+│   │   │   ├── jobserver v0.1.22
+│   │   │   ├── libc v0.2.93 (*)
+│   │   │   ├── measureme v9.1.2 (*)
+│   │   │   ├── memmap2 v0.2.1
+│   │   │   ├── parking_lot v0.11.1 (*)
+│   │   │   ├── rustc-hash v1.1.0
+│   │   │   ├── rustc-rayon v0.3.1 (*)
+│   │   │   ├── rustc-rayon-core v0.3.1 (*)
+│   │   │   ├── rustc_graphviz v0.0.0 (C:\Source\rust\compiler\rustc_graphviz)
+│   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index)
+│   │   │   │   ├── arrayvec v0.7.0
+│   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros)
+│   │   │   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │   │   │   │   ├── quote v1.0.7 (*)
+│   │   │   │   │   ├── syn v1.0.65 (*)
+│   │   │   │   │   └── synstructure v0.12.4 (*)
+│   │   │   │   └── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize)
+│   │   │   │       ├── indexmap v1.6.0 (*)
+│   │   │   │       └── smallvec v1.6.1
+│   │   │   │       [dev-dependencies]
+│   │   │   │       └── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── smallvec v1.6.1
+│   │   │   ├── stable_deref_trait v1.2.0
+│   │   │   ├── stacker v0.1.12 (*)
+│   │   │   ├── tempfile v3.2.0 (*)
+│   │   │   ├── tracing v0.1.25 (*)
+│   │   │   └── winapi v0.3.9
+│   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer)
+│   │   │   └── unicode-xid v0.2.1
+│   │   │   [dev-dependencies]
+│   │   │   └── expect-test v1.0.1 (*)
+│   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span)
+│   │   │   ├── cfg-if v0.1.10 (*)
+│   │   │   ├── md-5 v0.9.1 (*)
+│   │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena)
+│   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   │   └── smallvec v1.6.1
+│   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── scoped-tls v1.0.0
+│   │   │   ├── sha-1 v0.9.1 (*)
+│   │   │   ├── sha2 v0.9.1 (*)
+│   │   │   ├── tracing v0.1.25 (*)
+│   │   │   └── unicode-width v0.1.8 (*)
+│   │   ├── smallvec v1.6.1
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr)
+│   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty)
+│   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   └── tracing v0.1.25 (*)
+│   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors)
+│   │   │   ├── annotate-snippets v0.8.0 (*)
+│   │   │   ├── atty v0.2.14 (*)
+│   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   ├── rustc_lint_defs v0.0.0 (C:\Source\rust\compiler\rustc_lint_defs)
+│   │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target)
+│   │   │   │   │   ├── bitflags v1.2.1
+│   │   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   │   │   └── tracing v0.1.25 (*)
+│   │   │   │   └── tracing v0.1.25 (*)
+│   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   ├── termcolor v1.1.0 (*)
+│   │   │   ├── termize v0.1.1 (*)
+│   │   │   ├── tracing v0.1.25 (*)
+│   │   │   ├── unicode-width v0.1.8 (*)
+│   │   │   └── winapi v0.3.9
+│   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature)
+│   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   └── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+│   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session)
+│   │   │   ├── bitflags v1.2.1
+│   │   │   ├── getopts v0.2.21 (*)
+│   │   │   ├── num_cpus v1.13.0 (*)
+│   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+│   │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+│   │   │   ├── rustc_fs_util v0.0.0 (C:\Source\rust\compiler\rustc_fs_util)
+│   │   │   ├── rustc_lint_defs v0.0.0 (C:\Source\rust\compiler\rustc_lint_defs) (*)
+│   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+│   │   │   └── tracing v0.1.25 (*)
+│   │   └── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+│   ├── rustc_fs_util v0.0.0 (C:\Source\rust\compiler\rustc_fs_util)
+│   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir)
+│   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+│   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+│   │   ├── smallvec v1.6.1
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc_incremental v0.0.0 (C:\Source\rust\compiler\rustc_incremental)
+│   │   ├── rand v0.7.3 (*)
+│   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+│   │   ├── rustc_fs_util v0.0.0 (C:\Source\rust\compiler\rustc_fs_util)
+│   │   ├── rustc_graphviz v0.0.0 (C:\Source\rust\compiler\rustc_graphviz)
+│   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+│   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle)
+│   │   │   ├── bitflags v1.2.1
+│   │   │   ├── chalk-ir v0.55.0
+│   │   │   │   ├── bitflags v1.2.1
+│   │   │   │   ├── chalk-derive v0.55.0 (proc-macro)
+│   │   │   │   │   ├── proc-macro2 v1.0.24 (*)
+│   │   │   │   │   ├── quote v1.0.7 (*)
+│   │   │   │   │   ├── syn v1.0.65 (*)
+│   │   │   │   │   └── synstructure v0.12.4 (*)
+│   │   │   │   └── lazy_static v1.4.0
+│   │   │   ├── measureme v9.1.2 (*)
+│   │   │   ├── polonius-engine v0.12.1
+│   │   │   │   ├── datafrog v2.0.1
+│   │   │   │   ├── log v0.4.14 (*)
+│   │   │   │   └── rustc-hash v1.1.0
+│   │   │   ├── rustc-rayon-core v0.3.1 (*)
+│   │   │   ├── rustc_apfloat v0.0.0 (C:\Source\rust\compiler\rustc_apfloat) (*)
+│   │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+│   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+│   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+│   │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+│   │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+│   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   ├── rustc_query_system v0.0.0 (C:\Source\rust\compiler\rustc_query_system)
+│   │   │   │   ├── parking_lot v0.11.1 (*)
+│   │   │   │   ├── rustc-rayon-core v0.3.1 (*)
+│   │   │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+│   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+│   │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+│   │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   │   ├── smallvec v1.6.1
+│   │   │   │   └── tracing v0.1.25 (*)
+│   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+│   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+│   │   │   ├── rustc_type_ir v0.0.0 (C:\Source\rust\compiler\rustc_type_ir)
+│   │   │   │   ├── bitflags v1.2.1
+│   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   │   │   │   └── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   │   ├── smallvec v1.6.1
+│   │   │   └── tracing v0.1.25 (*)
+│   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+│   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+│   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+│   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+│   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+│   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+│   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   ├── rustc_symbol_mangling v0.0.0 (C:\Source\rust\compiler\rustc_symbol_mangling)
+│   │   ├── punycode v0.4.1
+│   │   ├── rustc-demangle v0.1.18 (*)
+│   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+│   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+│   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+│   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+│   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+│   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+│   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+│   │   └── tracing v0.1.25 (*)
+│   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+│   ├── tempfile v3.2.0 (*)
+│   └── tracing v0.1.25 (*)
+└── rustc_driver v0.0.0 (C:\Source\rust\compiler\rustc_driver)
+    ├── atty v0.2.14 (*)
+    ├── libc v0.2.93 (*)
+    ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    ├── rustc_codegen_ssa v0.0.0 (C:\Source\rust\compiler\rustc_codegen_ssa) (*)
+    ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    ├── rustc_error_codes v0.0.0 (C:\Source\rust\compiler\rustc_error_codes)
+    ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    ├── rustc_hir_pretty v0.0.0 (C:\Source\rust\compiler\rustc_hir_pretty)
+    │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   └── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    ├── rustc_interface v0.0.0 (C:\Source\rust\compiler\rustc_interface)
+    │   ├── libc v0.2.93 (*)
+    │   ├── rustc-rayon v0.3.1 (*)
+    │   ├── rustc-rayon-core v0.3.1 (*)
+    │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   ├── rustc_ast_lowering v0.0.0 (C:\Source\rust\compiler\rustc_ast_lowering)
+    │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_ast_passes v0.0.0 (C:\Source\rust\compiler\rustc_ast_passes)
+    │   │   ├── itertools v0.9.0 (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse)
+    │   │   │   ├── bitflags v1.2.1
+    │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   ├── smallvec v1.6.1
+    │   │   │   ├── tracing v0.1.25 (*)
+    │   │   │   └── unicode-normalization v0.1.13 (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   ├── rustc_builtin_macros v0.0.0 (C:\Source\rust\compiler\rustc_builtin_macros)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_expand v0.0.0 (C:\Source\rust\compiler\rustc_expand)
+    │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   │   ├── rustc_ast_passes v0.0.0 (C:\Source\rust\compiler\rustc_ast_passes) (*)
+    │   │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   │   ├── rustc_lint_defs v0.0.0 (C:\Source\rust\compiler\rustc_lint_defs) (*)
+    │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   │   ├── rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse) (*)
+    │   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   ├── smallvec v1.6.1
+    │   │   │   └── tracing v0.1.25 (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   ├── rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse) (*)
+    │   │   ├── rustc_parse_format v0.0.0 (C:\Source\rust\compiler\rustc_parse_format)
+    │   │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   │   └── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_codegen_ssa v0.0.0 (C:\Source\rust\compiler\rustc_codegen_ssa) (*)
+    │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   ├── rustc_expand v0.0.0 (C:\Source\rust\compiler\rustc_expand) (*)
+    │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   ├── rustc_incremental v0.0.0 (C:\Source\rust\compiler\rustc_incremental) (*)
+    │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   ├── rustc_lint v0.0.0 (C:\Source\rust\compiler\rustc_lint)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_parse_format v0.0.0 (C:\Source\rust\compiler\rustc_parse_format) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection)
+    │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer)
+    │   │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   │   ├── rustc_graphviz v0.0.0 (C:\Source\rust\compiler\rustc_graphviz)
+    │   │   │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   │   │   ├── smallvec v1.6.1
+    │   │   │   │   └── tracing v0.1.25 (*)
+    │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   │   ├── rustc_parse_format v0.0.0 (C:\Source\rust\compiler\rustc_parse_format) (*)
+    │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   │   ├── smallvec v1.6.1
+    │   │   │   └── tracing v0.1.25 (*)
+    │   │   ├── tracing v0.1.25 (*)
+    │   │   └── unicode-security v0.0.5
+    │   │       ├── unicode-normalization v0.1.13 (*)
+    │   │       └── unicode-script v0.5.2
+    │   ├── rustc_metadata v0.0.0 (C:\Source\rust\compiler\rustc_metadata)
+    │   │   ├── libc v0.2.93 (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_expand v0.0.0 (C:\Source\rust\compiler\rustc_expand) (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_hir_pretty v0.0.0 (C:\Source\rust\compiler\rustc_hir_pretty) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   ├── snap v1.0.1
+    │   │   ├── stable_deref_trait v1.2.0
+    │   │   ├── tracing v0.1.25 (*)
+    │   │   └── winapi v0.3.9
+    │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   ├── rustc_mir v0.0.0 (C:\Source\rust\compiler\rustc_mir)
+    │   │   ├── either v1.6.0
+    │   │   ├── gsgdt v0.1.2
+    │   │   │   └── serde v1.0.125 (*)
+    │   │   ├── itertools v0.9.0 (*)
+    │   │   ├── polonius-engine v0.12.1 (*)
+    │   │   ├── regex v1.4.3 (*)
+    │   │   ├── rustc_apfloat v0.0.0 (C:\Source\rust\compiler\rustc_apfloat) (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_graphviz v0.0.0 (C:\Source\rust\compiler\rustc_graphviz)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+    │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   │   [dev-dependencies]
+    │   │   └── coverage_test_macros v0.0.0 (proc-macro) (C:\Source\rust\compiler\rustc_mir\src\transform\coverage\test_macros)
+    │   ├── rustc_mir_build v0.0.0 (C:\Source\rust\compiler\rustc_mir_build)
+    │   │   ├── rustc_apfloat v0.0.0 (C:\Source\rust\compiler\rustc_apfloat) (*)
+    │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse) (*)
+    │   ├── rustc_passes v0.0.0 (C:\Source\rust\compiler\rustc_passes)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_plugin_impl v0.0.0 (C:\Source\rust\compiler\rustc_plugin_impl)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_lint v0.0.0 (C:\Source\rust\compiler\rustc_lint) (*)
+    │   │   ├── rustc_metadata v0.0.0 (C:\Source\rust\compiler\rustc_metadata) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   └── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   ├── rustc_privacy v0.0.0 (C:\Source\rust\compiler\rustc_privacy)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   ├── rustc_typeck v0.0.0 (C:\Source\rust\compiler\rustc_typeck)
+    │   │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+    │   │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   │   ├── rustc_hir_pretty v0.0.0 (C:\Source\rust\compiler\rustc_hir_pretty) (*)
+    │   │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+    │   │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   │   ├── rustc_ty_utils v0.0.0 (C:\Source\rust\compiler\rustc_ty_utils)
+    │   │   │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+    │   │   │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   │   │   └── tracing v0.1.25 (*)
+    │   │   │   ├── smallvec v1.6.1
+    │   │   │   └── tracing v0.1.25 (*)
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_query_impl v0.0.0 (C:\Source\rust\compiler\rustc_query_impl)
+    │   │   ├── measureme v9.1.2 (*)
+    │   │   ├── rustc-rayon-core v0.3.1 (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_query_system v0.0.0 (C:\Source\rust\compiler\rustc_query_system) (*)
+    │   │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_resolve v0.0.0 (C:\Source\rust\compiler\rustc_resolve)
+    │   │   ├── bitflags v1.2.1
+    │   │   ├── rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_ast_lowering v0.0.0 (C:\Source\rust\compiler\rustc_ast_lowering) (*)
+    │   │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+    │   │   ├── rustc_expand v0.0.0 (C:\Source\rust\compiler\rustc_expand) (*)
+    │   │   ├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_metadata v0.0.0 (C:\Source\rust\compiler\rustc_metadata) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   ├── rustc_symbol_mangling v0.0.0 (C:\Source\rust\compiler\rustc_symbol_mangling) (*)
+    │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   ├── rustc_traits v0.0.0 (C:\Source\rust\compiler\rustc_traits)
+    │   │   ├── chalk-engine v0.55.0
+    │   │   │   ├── chalk-derive v0.55.0 (proc-macro) (*)
+    │   │   │   ├── chalk-ir v0.55.0 (*)
+    │   │   │   ├── chalk-solve v0.55.0
+    │   │   │   │   ├── chalk-derive v0.55.0 (proc-macro) (*)
+    │   │   │   │   ├── chalk-ir v0.55.0 (*)
+    │   │   │   │   ├── ena v0.14.0 (*)
+    │   │   │   │   ├── itertools v0.9.0 (*)
+    │   │   │   │   ├── petgraph v0.5.1
+    │   │   │   │   │   ├── fixedbitset v0.2.0
+    │   │   │   │   │   └── indexmap v1.6.0 (*)
+    │   │   │   │   ├── rustc-hash v1.1.0
+    │   │   │   │   ├── tracing v0.1.25 (*)
+    │   │   │   │   ├── tracing-subscriber v0.2.16 (*)
+    │   │   │   │   └── tracing-tree v0.1.9 (*)
+    │   │   │   ├── rustc-hash v1.1.0
+    │   │   │   └── tracing v0.1.25 (*)
+    │   │   ├── chalk-ir v0.55.0 (*)
+    │   │   ├── chalk-solve v0.55.0 (*)
+    │   │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   │   ├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+    │   │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   │   ├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+    │   │   ├── rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+    │   │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   │   ├── rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+    │   │   ├── smallvec v1.6.1
+    │   │   └── tracing v0.1.25 (*)
+    │   ├── rustc_ty_utils v0.0.0 (C:\Source\rust\compiler\rustc_ty_utils) (*)
+    │   ├── rustc_typeck v0.0.0 (C:\Source\rust\compiler\rustc_typeck) (*)
+    │   ├── smallvec v1.6.1
+    │   ├── tempfile v3.2.0 (*)
+    │   ├── tracing v0.1.25 (*)
+    │   └── winapi v0.3.9
+    │   [dev-dependencies]
+    │   └── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    ├── rustc_lint v0.0.0 (C:\Source\rust\compiler\rustc_lint) (*)
+    ├── rustc_metadata v0.0.0 (C:\Source\rust\compiler\rustc_metadata) (*)
+    ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    ├── rustc_mir v0.0.0 (C:\Source\rust\compiler\rustc_mir) (*)
+    ├── rustc_mir_build v0.0.0 (C:\Source\rust\compiler\rustc_mir_build) (*)
+    ├── rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse) (*)
+    ├── rustc_plugin_impl v0.0.0 (C:\Source\rust\compiler\rustc_plugin_impl) (*)
+    ├── rustc_save_analysis v0.0.0 (C:\Source\rust\compiler\rustc_save_analysis)
+    │   ├── rls-data v0.19.1 (*)
+    │   ├── rls-span v0.5.3 (*)
+    │   ├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+    │   ├── rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+    │   ├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+    │   ├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+    │   ├── rustc_hir_pretty v0.0.0 (C:\Source\rust\compiler\rustc_hir_pretty) (*)
+    │   ├── rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+    │   ├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+    │   ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    │   ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    │   ├── serde_json v1.0.59 (*)
+    │   └── tracing v0.1.25 (*)
+    ├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+    ├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+    ├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+    ├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+    ├── rustc_typeck v0.0.0 (C:\Source\rust\compiler\rustc_typeck) (*)
+    ├── tracing v0.1.25 (*)
+    ├── tracing-subscriber v0.2.16 (*)
+    ├── tracing-tree v0.1.9 (*)
+    └── winapi v0.3.9
+
+rustc_apfloat v0.0.0 (C:\Source\rust\compiler\rustc_apfloat) (*)
+
+rustc_arena v0.0.0 (C:\Source\rust\compiler\rustc_arena) (*)
+
+rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+
+rustc_ast_lowering v0.0.0 (C:\Source\rust\compiler\rustc_ast_lowering) (*)
+
+rustc_ast_passes v0.0.0 (C:\Source\rust\compiler\rustc_ast_passes) (*)
+
+rustc_ast_pretty v0.0.0 (C:\Source\rust\compiler\rustc_ast_pretty) (*)
+
+rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+
+rustc_builtin_macros v0.0.0 (C:\Source\rust\compiler\rustc_builtin_macros) (*)
+
+rustc_codegen_llvm v0.0.0 (C:\Source\rust\compiler\rustc_codegen_llvm)
+├── bitflags v1.2.1
+├── cstr v0.2.8 (proc-macro)
+│   ├── proc-macro2 v1.0.24 (*)
+│   └── quote v1.0.7 (*)
+├── libc v0.2.93 (*)
+├── measureme v9.1.2 (*)
+├── rustc-demangle v0.1.18 (*)
+├── rustc_ast v0.0.0 (C:\Source\rust\compiler\rustc_ast) (*)
+├── rustc_attr v0.0.0 (C:\Source\rust\compiler\rustc_attr) (*)
+├── rustc_codegen_ssa v0.0.0 (C:\Source\rust\compiler\rustc_codegen_ssa) (*)
+├── rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+├── rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+├── rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+├── rustc_fs_util v0.0.0 (C:\Source\rust\compiler\rustc_fs_util)
+├── rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+├── rustc_incremental v0.0.0 (C:\Source\rust\compiler\rustc_incremental) (*)
+├── rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+├── rustc_llvm v0.0.0 (C:\Source\rust\compiler\rustc_llvm)
+│   └── libc v0.2.93 (*)
+│   [build-dependencies]
+│   ├── build_helper v0.1.0 (C:\Source\rust\src\build_helper)
+│   └── cc v1.0.68 (*)
+├── rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+├── rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+├── rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+├── rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+├── rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+├── smallvec v1.6.1
+├── snap v1.0.1
+└── tracing v0.1.25 (*)
+
+rustc_codegen_ssa v0.0.0 (C:\Source\rust\compiler\rustc_codegen_ssa) (*)
+
+rustc_data_structures v0.0.0 (C:\Source\rust\compiler\rustc_data_structures) (*)
+
+rustc_driver v0.0.0 (C:\Source\rust\compiler\rustc_driver) (*)
+
+rustc_error_codes v0.0.0 (C:\Source\rust\compiler\rustc_error_codes)
+
+rustc_errors v0.0.0 (C:\Source\rust\compiler\rustc_errors) (*)
+
+rustc_expand v0.0.0 (C:\Source\rust\compiler\rustc_expand) (*)
+
+rustc_feature v0.0.0 (C:\Source\rust\compiler\rustc_feature) (*)
+
+rustc_fs_util v0.0.0 (C:\Source\rust\compiler\rustc_fs_util)
+
+rustc_graphviz v0.0.0 (C:\Source\rust\compiler\rustc_graphviz)
+
+rustc_hir v0.0.0 (C:\Source\rust\compiler\rustc_hir) (*)
+
+rustc_hir_pretty v0.0.0 (C:\Source\rust\compiler\rustc_hir_pretty) (*)
+
+rustc_incremental v0.0.0 (C:\Source\rust\compiler\rustc_incremental) (*)
+
+rustc_index v0.0.0 (C:\Source\rust\compiler\rustc_index) (*)
+
+rustc_infer v0.0.0 (C:\Source\rust\compiler\rustc_infer) (*)
+
+rustc_interface v0.0.0 (C:\Source\rust\compiler\rustc_interface) (*)
+
+rustc_lexer v0.1.0 (C:\Source\rust\compiler\rustc_lexer) (*)
+
+rustc_lint v0.0.0 (C:\Source\rust\compiler\rustc_lint) (*)
+
+rustc_lint_defs v0.0.0 (C:\Source\rust\compiler\rustc_lint_defs) (*)
+
+rustc_llvm v0.0.0 (C:\Source\rust\compiler\rustc_llvm) (*)
+
+rustc_macros v0.1.0 (proc-macro) (C:\Source\rust\compiler\rustc_macros) (*)
+
+rustc_metadata v0.0.0 (C:\Source\rust\compiler\rustc_metadata) (*)
+
+rustc_middle v0.0.0 (C:\Source\rust\compiler\rustc_middle) (*)
+
+rustc_mir v0.0.0 (C:\Source\rust\compiler\rustc_mir) (*)
+
+rustc_mir_build v0.0.0 (C:\Source\rust\compiler\rustc_mir_build) (*)
+
+rustc_parse v0.0.0 (C:\Source\rust\compiler\rustc_parse) (*)
+
+rustc_parse_format v0.0.0 (C:\Source\rust\compiler\rustc_parse_format) (*)
+
+rustc_passes v0.0.0 (C:\Source\rust\compiler\rustc_passes) (*)
+
+rustc_plugin_impl v0.0.0 (C:\Source\rust\compiler\rustc_plugin_impl) (*)
+
+rustc_privacy v0.0.0 (C:\Source\rust\compiler\rustc_privacy) (*)
+
+rustc_query_impl v0.0.0 (C:\Source\rust\compiler\rustc_query_impl) (*)
+
+rustc_query_system v0.0.0 (C:\Source\rust\compiler\rustc_query_system) (*)
+
+rustc_resolve v0.0.0 (C:\Source\rust\compiler\rustc_resolve) (*)
+
+rustc_save_analysis v0.0.0 (C:\Source\rust\compiler\rustc_save_analysis) (*)
+
+rustc_serialize v0.0.0 (C:\Source\rust\compiler\rustc_serialize) (*)
+
+rustc_session v0.0.0 (C:\Source\rust\compiler\rustc_session) (*)
+
+rustc_span v0.0.0 (C:\Source\rust\compiler\rustc_span) (*)
+
+rustc_symbol_mangling v0.0.0 (C:\Source\rust\compiler\rustc_symbol_mangling) (*)
+
+rustc_target v0.0.0 (C:\Source\rust\compiler\rustc_target) (*)
+
+rustc_tools_util v0.2.0 (C:\Source\rust\src\tools\clippy\rustc_tools_util)
+
+rustc_trait_selection v0.0.0 (C:\Source\rust\compiler\rustc_trait_selection) (*)
+
+rustc_traits v0.0.0 (C:\Source\rust\compiler\rustc_traits) (*)
+
+rustc_ty_utils v0.0.0 (C:\Source\rust\compiler\rustc_ty_utils) (*)
+
+rustc_type_ir v0.0.0 (C:\Source\rust\compiler\rustc_type_ir) (*)
+
+rustc_typeck v0.0.0 (C:\Source\rust\compiler\rustc_typeck) (*)
+
+rustdoc v0.0.0 (C:\Source\rust\src\librustdoc) (*)
+
+rustdoc-json-types v0.1.0 (C:\Source\rust\src\rustdoc-json-types) (*)
+
+rustdoc-themes v0.1.0 (C:\Source\rust\src\tools\rustdoc-themes)
+
+rustdoc-tool v0.0.0 (C:\Source\rust\src\tools\rustdoc)
+└── rustdoc v0.0.0 (C:\Source\rust\src\librustdoc) (*)
+
+rustfmt-config_proc_macro v0.2.0 (proc-macro) (C:\Source\rust\src\tools\rustfmt\config_proc_macro) (*)
+
+rustfmt-nightly v1.4.37 (C:\Source\rust\src\tools\rustfmt) (*)
+
+std v0.0.0 (C:\Source\rust\library\std) (*)
+
+term v0.0.0 (C:\Source\rust\library\term)
+├── core v0.0.0 (C:\Source\rust\library\core) (*)
+└── std v0.0.0 (C:\Source\rust\library\std) (*)
+
+test v0.0.0 (C:\Source\rust\library\test)
+├── cfg-if v0.1.10 (*)
+├── core v0.0.0 (C:\Source\rust\library\core) (*)
+├── getopts v0.2.21 (*)
+├── libc v0.2.93 (*)
+├── panic_abort v0.0.0 (C:\Source\rust\library\panic_abort) (*)
+├── panic_unwind v0.0.0 (C:\Source\rust\library\panic_unwind) (*)
+├── proc_macro v0.0.0 (C:\Source\rust\library\proc_macro) (*)
+├── std v0.0.0 (C:\Source\rust\library\std) (*)
+└── term v0.0.0 (C:\Source\rust\library\term) (*)
+
+tidy v0.1.0 (C:\Source\rust\src\tools\tidy)
+├── cargo_metadata v0.11.1
+│   ├── semver v0.10.0
+│   │   ├── semver-parser v0.7.0
+│   │   └── serde v1.0.125 (*)
+│   ├── serde v1.0.125 (*)
+│   └── serde_json v1.0.59 (*)
+├── crossbeam-utils v0.8.3 (*)
+├── lazy_static v1.4.0
+├── regex v1.4.3 (*)
+└── walkdir v2.3.1 (*)
+
+tier-check v0.1.0 (C:\Source\rust\src\tools\tier-check)
+
+unicode-bdd v0.1.0 (C:\Source\rust\src\tools\unicode-table-generator)
+└── ucd-parse v0.1.8
+    ├── lazy_static v1.4.0
+    └── regex v1.4.3 (*)
+
+unstable-book-gen v0.1.0 (C:\Source\rust\src\tools\unstable-book-gen)
+├── num-traits v0.2.12 (*)
+└── tidy v0.1.0 (C:\Source\rust\src\tools\tidy) (*)
+
+unwind v0.0.0 (C:\Source\rust\library\unwind) (*)

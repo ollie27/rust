@@ -127,10 +127,13 @@ You can skip linkcheck with --exclude src/tools/linkchecker"
         builder.default_doc(&[]);
 
         let _time = util::timeit(&builder);
-        try_run(
-            builder,
-            builder.tool_cmd(Tool::Linkchecker).arg(builder.out.join(host.triple).join("doc")),
-        );
+        try_run(builder, builder.tool_cmd(Tool::Linkchecker).arg(builder.doc_out(host)));
+        if builder.config.compiler_docs {
+            try_run(
+                builder,
+                builder.tool_cmd(Tool::Linkchecker).arg(builder.compiler_doc_out(host)),
+            );
+        }
     }
 
     fn should_run(run: ShouldRun<'_>) -> ShouldRun<'_> {
@@ -679,22 +682,9 @@ impl Step for RustdocTheme {
     }
 
     fn run(self, builder: &Builder<'_>) {
-        let rustdoc = builder.out.join("bootstrap/debug/rustdoc");
+        let rustdoc = builder.rustdoc(self.compiler); // TODO: probably needs at least libdir
         let mut cmd = builder.tool_cmd(Tool::RustdocTheme);
-        cmd.arg(rustdoc.to_str().unwrap())
-            .arg(builder.src.join("src/librustdoc/html/static/themes").to_str().unwrap())
-            .env("RUSTC_STAGE", self.compiler.stage.to_string())
-            .env("RUSTC_SYSROOT", builder.sysroot(self.compiler))
-            .env("RUSTDOC_LIBDIR", builder.sysroot_libdir(self.compiler, self.compiler.host))
-            .env("CFG_RELEASE_CHANNEL", &builder.config.channel)
-            .env("RUSTDOC_REAL", builder.rustdoc(self.compiler))
-            .env("RUSTC_BOOTSTRAP", "1");
-        if let Some(linker) = builder.linker(self.compiler.host) {
-            cmd.env("RUSTDOC_LINKER", linker);
-        }
-        if builder.is_fuse_ld_lld(self.compiler.host) {
-            cmd.env("RUSTDOC_FUSE_LD_LLD", "1");
-        }
+        cmd.arg(rustdoc).arg(builder.src.join("src/librustdoc/html/static/themes"));
         try_run(builder, &mut cmd);
     }
 }
@@ -1429,21 +1419,6 @@ note: if you're sure you want to do this, please open an issue as to why. In the
                     .expect("Expected llvm-config to be contained in directory");
                 assert!(llvm_bin_path.is_dir());
                 cmd.arg("--llvm-bin-dir").arg(llvm_bin_path);
-
-                // If LLD is available, add it to the PATH
-                if builder.config.lld_enabled {
-                    let lld_install_root =
-                        builder.ensure(native::Lld { target: builder.config.build });
-
-                    let lld_bin_path = lld_install_root.join("bin");
-
-                    let old_path = env::var_os("PATH").unwrap_or_default();
-                    let new_path = env::join_paths(
-                        std::iter::once(lld_bin_path).chain(env::split_paths(&old_path)),
-                    )
-                    .expect("Could not add LLD bin path to PATH");
-                    cmd.env("PATH", new_path);
-                }
             }
         }
 
@@ -1677,12 +1652,13 @@ test_book!(
     Nomicon, "src/doc/nomicon", "nomicon", default=false;
     Reference, "src/doc/reference", "reference", default=false;
     RustdocBook, "src/doc/rustdoc", "rustdoc", default=true;
-    RustcBook, "src/doc/rustc", "rustc", default=true;
+    RustcBook, "src/doc/rustc", "rustc", default=true; // TODO: missing lint docs
     RustByExample, "src/doc/rust-by-example", "rust-by-example", default=false;
     EmbeddedBook, "src/doc/embedded-book", "embedded-book", default=false;
     TheBook, "src/doc/book", "book", default=false;
-    UnstableBook, "src/doc/unstable-book", "unstable-book", default=true;
+    UnstableBook, "src/doc/unstable-book", "unstable-book", default=true; // TODO: missing most of it
     EditionGuide, "src/doc/edition-guide", "edition-guide", default=false;
+    // CargoBook, "src/tools/cargo/src/doc", "cargo", default=false;
 );
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -1730,6 +1706,12 @@ impl Step for ErrorIndex {
         // available.
         builder.ensure(compile::Std { compiler, target: compiler.host });
         markdown_test(builder, compiler, &output);
+        // builder.ensure(DocTest {
+        //     compiler: self.compiler,
+        //     path: "src/librustc_error_codes/error_codes",
+        //     name: "error-index",
+        //     is_ext_doc: false,
+        // });
     }
 }
 

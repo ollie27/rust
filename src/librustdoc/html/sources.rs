@@ -265,7 +265,7 @@ fn print_src(
     for i in 1..=lines {
         writeln!(line_numbers, "<span id=\"{0}\">{0:1$}</span>", i, cols);
     }
-    buf.write_str("</pre>");
+    line_numbers.write_str("</pre>");
     highlight::render_with_highlighting(
         s,
         buf,

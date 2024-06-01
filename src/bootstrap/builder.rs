@@ -2,7 +2,7 @@ use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::env;
-use std::ffi::OsStr;
+use std::ffi::{OsStr, OsString};
 use std::fmt::Debug;
 use std::fs;
 use std::hash::Hash;
@@ -420,6 +420,7 @@ impl<'a> Builder<'a> {
                 test::RustcGuide,
                 test::EmbeddedBook,
                 test::EditionGuide,
+                // test::CargoBook,
                 test::Rustfmt,
                 test::Miri,
                 test::Clippy,
@@ -754,32 +755,24 @@ impl<'a> Builder<'a> {
     }
 
     pub fn rustdoc_cmd(&self, compiler: Compiler) -> Command {
-        let mut cmd = Command::new(&self.out.join("bootstrap/debug/rustdoc"));
-        cmd.env("RUSTC_STAGE", compiler.stage.to_string())
-            .env("RUSTC_SYSROOT", self.sysroot(compiler))
-            // Note that this is *not* the sysroot_libdir because rustdoc must be linked
-            // equivalently to rustc.
-            .env("RUSTDOC_LIBDIR", self.rustc_libdir(compiler))
-            .env("CFG_RELEASE_CHANNEL", &self.config.channel)
-            .env("RUSTDOC_REAL", self.rustdoc(compiler))
-            .env("RUSTC_BOOTSTRAP", "1");
-
-        cmd.arg("-Wrustdoc::invalid_codeblock_attributes");
-
-        if self.config.deny_warnings {
-            cmd.arg("-Dwarnings");
-        }
-        cmd.arg("-Znormalize-docs");
+        let mut cmd = Command::new(self.rustdoc(compiler));
+        cmd.arg("--sysroot").arg(self.sysroot(compiler));
+        // Note that this is *not* the sysroot_libdir because rustdoc must be linked
+        // equivalently to rustc.
+        self.add_rustc_lib_path(compiler, &mut cmd);
+        cmd.env("RUSTC_BOOTSTRAP", "1");
 
         // Remove make-related flags that can cause jobserver problems.
         cmd.env_remove("MAKEFLAGS");
         cmd.env_remove("MFLAGS");
 
         if let Some(linker) = self.linker(compiler.host) {
-            cmd.env("RUSTDOC_LINKER", linker);
+            let mut arg = OsString::from("-Clinker=");
+            arg.push(&linker);
+            cmd.arg(arg);
         }
         if self.is_fuse_ld_lld(compiler.host) {
-            cmd.env("RUSTDOC_FUSE_LD_LLD", "1");
+            cmd.arg("-Clink-args=-fuse-ld=lld");
         }
         cmd
     }
@@ -820,17 +813,6 @@ impl<'a> Builder<'a> {
         // so we need to explicitly clear out if they've been updated.
         for backend in self.codegen_backends(compiler) {
             self.clear_if_dirty(&out_dir, &backend);
-        }
-
-        if cmd == "doc" || cmd == "rustdoc" {
-            let my_out = match mode {
-                // This is the intended out directory for compiler documentation.
-                Mode::Rustc | Mode::ToolRustc => self.compiler_doc_out(target),
-                Mode::Std => out_dir.join(target.triple).join("doc"),
-                _ => panic!("doc mode {:?} not expected", mode),
-            };
-            let rustdoc = self.rustdoc(compiler);
-            self.clear_if_dirty(&my_out, &rustdoc);
         }
 
         cargo.env("CARGO_TARGET_DIR", &out_dir).arg(cmd);
@@ -1067,24 +1049,24 @@ impl<'a> Builder<'a> {
         // how the actual compiler itself is called.
         //
         // These variables are primarily all read by
-        // src/bootstrap/bin/{rustc.rs,rustdoc.rs}
+        // src/bootstrap/bin/rustc.rs
         cargo
             .env("RUSTBUILD_NATIVE_DIR", self.native_dir(target))
             .env("RUSTC_REAL", self.rustc(compiler))
             .env("RUSTC_STAGE", stage.to_string())
             .env("RUSTC_SYSROOT", &sysroot)
             .env("RUSTC_LIBDIR", &libdir)
-            .env("RUSTDOC", self.out.join("bootstrap/debug/rustdoc"))
             .env(
-                "RUSTDOC_REAL",
-                if cmd == "doc" || cmd == "rustdoc" || (cmd == "test" && want_rustdoc) {
+                "RUSTDOC",
+                if cmd == "doc" || (cmd == "test" && want_rustdoc) {
                     self.rustdoc(compiler)
                 } else {
-                    PathBuf::from("/path/to/nowhere/rustdoc/not/required")
+                    PathBuf::from("/path/to/nowhere/rustdoc/not/required") // TODO: get rid of this
                 },
             )
             .env("RUSTC_ERROR_METADATA_DST", self.extended_error_dir())
             .env("RUSTC_BREAK_ON_ICE", "1");
+        rustdocflags.arg("--sysroot").arg(sysroot.to_str().unwrap());
         // Clippy support is a hack and uses the default `cargo-clippy` in path.
         // Don't override RUSTC so that the `cargo-clippy` in path will be run.
         if cmd != "clippy" {
@@ -1152,7 +1134,7 @@ impl<'a> Builder<'a> {
         }
 
         if !(["build", "check", "clippy", "fix", "rustc"].contains(&cmd)) && want_rustdoc {
-            cargo.env("RUSTDOC_LIBDIR", self.rustc_libdir(compiler));
+            self.add_rustc_lib_path(compiler, &mut cargo);
         }
 
         let debuginfo_level = match mode {
@@ -1192,6 +1174,8 @@ impl<'a> Builder<'a> {
 
         if !mode.is_tool() {
             cargo.env("RUSTC_FORCE_UNSTABLE", "1");
+            rustdocflags.arg("-Z").arg("force-unstable-if-unmarked");
+            // TODO: missing unstable on proc macros in coverage_test_macros and rustc_macros???
         }
 
         if let Some(x) = self.crt_static(target) {

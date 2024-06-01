@@ -351,9 +351,6 @@ impl Step for Standalone {
             }
 
             let mut cmd = builder.rustdoc_cmd(compiler);
-            // Needed for --index-page flag
-            cmd.arg("-Z").arg("unstable-options");
-
             cmd.arg("--html-after-content")
                 .arg(&footer)
                 .arg("--html-before-content")
@@ -361,8 +358,6 @@ impl Step for Standalone {
                 .arg("--html-in-header")
                 .arg(&favicon)
                 .arg("--markdown-no-toc")
-                .arg("--index-page")
-                .arg(&builder.src.join("src/doc/index.md"))
                 .arg("--markdown-playground-url")
                 .arg("https://play.rust-lang.org/")
                 .arg("-o")
@@ -424,34 +419,25 @@ impl Step for Std {
         builder.ensure(compile::Std { compiler, target });
         let out_dir = builder.stage_out(compiler, Mode::Std).join(target.triple).join("doc");
 
+        t!(symlink_dir_force(&builder.config, &out, &out_dir));
         t!(fs::copy(builder.src.join("src/doc/rust.css"), out.join("rust.css")));
 
-        let run_cargo_rustdoc_for = |package: &str| {
-            let mut cargo =
-                builder.cargo(compiler, Mode::Std, SourceType::InTree, target, "rustdoc");
-            compile::std_cargo(builder, target, compiler.stage, &mut cargo);
+        let mut cargo = builder.cargo(compiler, Mode::Std, SourceType::InTree, target, "doc");
+        compile::std_cargo(builder, target, compiler.stage, &mut cargo);
 
-            cargo
-                .arg("-p")
-                .arg(package)
-                .arg("-Zskip-rustdoc-fingerprint")
-                .arg("--")
-                .arg("--markdown-css")
-                .arg("rust.css")
-                .arg("--markdown-no-toc")
-                .arg("-Z")
-                .arg("unstable-options")
-                .arg("--resource-suffix")
-                .arg(&builder.version)
-                .arg("--index-page")
-                .arg(&builder.src.join("src/doc/index.md"));
+        cargo.arg("-Zskip-rustdoc-fingerprint");
 
-            if !builder.config.docs_minification {
-                cargo.arg("--disable-minification");
-            }
+        // This "unstable-options" can be removed when `--resource-suffix` is stabilized
+        cargo.rustdocflag("-Z").rustdocflag("unstable-options");
+        cargo.rustdocflag("--resource-suffix").rustdocflag(&builder.version);
 
-            builder.run(&mut cargo.into());
-        };
+        cargo.rustdocflag("--generate-link-to-definition");
+
+        if !builder.config.docs_minification {
+            cargo.rustdocflag("--disable-minification");
+        }
+
+        cargo.arg("--no-deps");
 
         let paths = builder
             .paths
@@ -480,13 +466,15 @@ impl Step for Std {
         // or remote link.
         let krates = ["core", "alloc", "std", "proc_macro", "test"];
         for krate in &krates {
-            run_cargo_rustdoc_for(krate);
+            t!(fs::create_dir_all(out_dir.join(krate)));
+            cargo.arg("-p").arg(krate);
             if paths.iter().any(|p| p == krate) {
                 // No need to document more of the libraries if we have the one we want.
                 break;
             }
         }
-        builder.cp_r(&out_dir, &out);
+
+        builder.run(&mut cargo.into());
 
         // Look for library/std, library/core etc in the `x.py doc` arguments and
         // open the corresponding rendered docs.
@@ -512,7 +500,7 @@ impl Step for Rustc {
 
     fn should_run(run: ShouldRun<'_>) -> ShouldRun<'_> {
         let builder = run.builder;
-        run.krate("rustc-main").default_condition(builder.config.docs)
+        run.krate("rustc-main").default_condition(builder.config.compiler_docs)
     }
 
     fn make_run(run: RunConfig<'_>) {
@@ -529,11 +517,6 @@ impl Step for Rustc {
         let stage = self.stage;
         let target = self.target;
         builder.info(&format!("Documenting stage{} compiler ({})", stage, target));
-
-        if !builder.config.compiler_docs {
-            builder.info("\tskipping - compiler/librustdoc docs disabled");
-            return;
-        }
 
         // This is the intended out directory for compiler documentation.
         let out = builder.compiler_doc_out(target);
@@ -573,6 +556,7 @@ impl Step for Rustc {
         // Find dependencies for top level crates.
         let mut compiler_crates = HashSet::new();
         for root_crate in &["rustc_driver", "rustc_codegen_llvm", "rustc_codegen_ssa"] {
+            // TODO: cleanup
             compiler_crates.extend(
                 builder
                     .in_tree_crates(root_crate, Some(target))
@@ -601,11 +585,13 @@ pub struct Rustdoc {
 
 impl Step for Rustdoc {
     type Output = ();
-    const DEFAULT: bool = true;
+    // const DEFAULT: bool = true;
     const ONLY_HOSTS: bool = true;
 
     fn should_run(run: ShouldRun<'_>) -> ShouldRun<'_> {
-        run.krate("rustdoc-tool")
+        // let builder = run.builder;
+        // run.krate("rustdoc-tool").default_condition(builder.config.compiler_docs)
+        run.never()
     }
 
     fn make_run(run: RunConfig<'_>) {
@@ -629,21 +615,15 @@ impl Step for Rustdoc {
 
         let compiler = builder.compiler(stage, builder.config.build);
 
-        if !builder.config.compiler_docs {
-            builder.info("\tskipping - compiler/librustdoc docs disabled");
-            return;
-        }
-
         // Build rustc docs so that we generate relative links.
         builder.ensure(Rustc { stage, target });
 
-        // Build rustdoc.
-        builder.ensure(tool::Rustdoc { compiler });
+        // TODO: build rustdoc/deps of rustdoc at correct stage
 
         // Symlink compiler docs to the output directory of rustdoc documentation.
         let out_dir = builder.stage_out(compiler, Mode::ToolRustc).join(target.triple).join("doc");
         t!(fs::create_dir_all(&out_dir));
-        t!(symlink_dir_force(&builder.config, &out, &out_dir));
+        t!(symlink_dir_force(&builder.config, &out, &out_dir)); // TODO: this apparently doesn't work if stage_out dir is empty
 
         // Build cargo command.
         let mut cargo = prepare_tool_cargo(
