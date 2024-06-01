@@ -27,7 +27,7 @@ cpp-executable:
 	         ./rustlib.rs
 	$(CLANG) -flto=thin \
 	         -fprofile-generate="$(TMPDIR)"/cpp-profdata \
-	         -fuse-ld=lld \
+	         -fuse-ld="$(LLVM_BIN_DIR)"/lld \
 	         -L "$(TMPDIR)" \
 	         -lrustlib-xlto \
 	         -o "$(TMPDIR)"/cmain \
@@ -45,7 +45,7 @@ cpp-executable:
 	         ./rustlib.rs
 	$(CLANG) -flto=thin \
 	         -fprofile-use="$(TMPDIR)"/cpp-profdata/merged.profdata \
-	         -fuse-ld=lld \
+	         -fuse-ld="$(LLVM_BIN_DIR)"/lld \
 	         -L "$(TMPDIR)" \
 	         -lrustlib-xlto \
 	         -o "$(TMPDIR)"/cmain \
@@ -61,7 +61,7 @@ rust-executable:
 	         -L$(TMPDIR) \
 	         $(COMMON_FLAGS) \
 	         -Clinker=$(CLANG) \
-	         -Clink-arg=-fuse-ld=lld \
+	         -Clink-arg=-fuse-ld="$(LLVM_BIN_DIR)"/lld \
 	         -o $(TMPDIR)/rsmain \
 	         ./main.rs
 	$(TMPDIR)/rsmain
@@ -82,6 +82,6 @@ rust-executable:
 	         -L$(TMPDIR) \
 	         $(COMMON_FLAGS) \
 	         -Clinker=$(CLANG) \
-	         -Clink-arg=-fuse-ld=lld \
+	         -Clink-arg=-fuse-ld="$(LLVM_BIN_DIR)"/lld \
 	         -o $(TMPDIR)/rsmain \
 	         ./main.rs

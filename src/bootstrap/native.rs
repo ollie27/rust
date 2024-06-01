@@ -11,7 +11,7 @@
 use std::env;
 use std::env::consts::EXE_EXTENSION;
 use std::ffi::OsString;
-use std::fs::{self, File};
+use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -55,9 +55,6 @@ pub fn prebuilt_llvm_config(
     let out_dir = builder.llvm_out(target);
 
     let mut llvm_config_ret_dir = builder.llvm_out(builder.config.build);
-    if !builder.config.build.contains("msvc") || builder.ninja() {
-        llvm_config_ret_dir.push("build");
-    }
     llvm_config_ret_dir.push("bin");
 
     let build_llvm_config = llvm_config_ret_dir.join(exe("llvm-config", builder.config.build));
@@ -258,6 +255,10 @@ impl Step for Llvm {
 
         if builder.config.llvm_polly {
             enabled_llvm_projects.push("polly");
+        }
+
+        if builder.config.lld_enabled {
+            enabled_llvm_projects.push("lld");
         }
 
         // We want libxml to be disabled.
@@ -518,100 +519,6 @@ fn configure_cmake(
 
     if env::var_os("SCCACHE_ERROR_LOG").is_some() {
         cfg.env("RUSTC_LOG", "sccache=warn");
-    }
-}
-
-#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
-pub struct Lld {
-    pub target: TargetSelection,
-}
-
-impl Step for Lld {
-    type Output = PathBuf;
-    const ONLY_HOSTS: bool = true;
-
-    fn should_run(run: ShouldRun<'_>) -> ShouldRun<'_> {
-        run.path("src/llvm-project/lld").path("src/tools/lld")
-    }
-
-    fn make_run(run: RunConfig<'_>) {
-        run.builder.ensure(Lld { target: run.target });
-    }
-
-    /// Compile LLD for `target`.
-    fn run(self, builder: &Builder<'_>) -> PathBuf {
-        if builder.config.dry_run {
-            return PathBuf::from("lld-out-dir-test-gen");
-        }
-        let target = self.target;
-
-        let llvm_config = builder.ensure(Llvm { target: self.target });
-
-        let out_dir = builder.lld_out(target);
-        let done_stamp = out_dir.join("lld-finished-building");
-        if done_stamp.exists() {
-            return out_dir;
-        }
-
-        builder.info(&format!("Building LLD for {}", target));
-        let _time = util::timeit(&builder);
-        t!(fs::create_dir_all(&out_dir));
-
-        let mut cfg = cmake::Config::new(builder.src.join("src/llvm-project/lld"));
-        configure_cmake(builder, target, &mut cfg, true);
-
-        // This is an awful, awful hack. Discovered when we migrated to using
-        // clang-cl to compile LLVM/LLD it turns out that LLD, when built out of
-        // tree, will execute `llvm-config --cmakedir` and then tell CMake about
-        // that directory for later processing. Unfortunately if this path has
-        // forward slashes in it (which it basically always does on Windows)
-        // then CMake will hit a syntax error later on as... something isn't
-        // escaped it seems?
-        //
-        // Instead of attempting to fix this problem in upstream CMake and/or
-        // LLVM/LLD we just hack around it here. This thin wrapper will take the
-        // output from llvm-config and replace all instances of `\` with `/` to
-        // ensure we don't hit the same bugs with escaping. It means that you
-        // can't build on a system where your paths require `\` on Windows, but
-        // there's probably a lot of reasons you can't do that other than this.
-        let llvm_config_shim = env::current_exe().unwrap().with_file_name("llvm-config-wrapper");
-
-        cfg.out_dir(&out_dir)
-            .profile("Release")
-            .env("LLVM_CONFIG_REAL", &llvm_config)
-            .define("LLVM_CONFIG_PATH", llvm_config_shim)
-            .define("LLVM_INCLUDE_TESTS", "OFF");
-
-        // While we're using this horrible workaround to shim the execution of
-        // llvm-config, let's just pile on more. I can't seem to figure out how
-        // to build LLD as a standalone project and also cross-compile it at the
-        // same time. It wants a natively executable `llvm-config` to learn
-        // about LLVM, but then it learns about all the host configuration of
-        // LLVM and tries to link to host LLVM libraries.
-        //
-        // To work around that we tell our shim to replace anything with the
-        // build target with the actual target instead. This'll break parts of
-        // LLD though which try to execute host tools, such as llvm-tblgen, so
-        // we specifically tell it where to find those. This is likely super
-        // brittle and will break over time. If anyone knows better how to
-        // cross-compile LLD it would be much appreciated to fix this!
-        if target != builder.config.build {
-            cfg.env("LLVM_CONFIG_SHIM_REPLACE", &builder.config.build.triple)
-                .env("LLVM_CONFIG_SHIM_REPLACE_WITH", &target.triple)
-                .define(
-                    "LLVM_TABLEGEN_EXE",
-                    llvm_config.with_file_name("llvm-tblgen").with_extension(EXE_EXTENSION),
-                );
-        }
-
-        // Explicitly set C++ standard, because upstream doesn't do so
-        // for standalone builds.
-        cfg.define("CMAKE_CXX_STANDARD", "14");
-
-        cfg.build();
-
-        t!(File::create(&done_stamp));
-        out_dir
     }
 }
 
