@@ -27,6 +27,7 @@ impl Drop for Handler {
 
 #[cfg(any(
     target_os = "linux",
+    target_os = "android", // TODO: does android not have a stack overflow handler atm? https://github.com/rust-lang/rust/issues/124823
     target_os = "freebsd",
     target_os = "hurd",
     target_os = "macos",
@@ -170,7 +171,7 @@ mod imp {
         #[cfg(any(
             target_os = "openbsd",
             target_os = "netbsd",
-            target_os = "linux",
+            target_os = "linux", // TODO: maybe
             target_os = "dragonfly",
         ))]
         let flags = MAP_PRIVATE | MAP_ANON | libc::MAP_STACK;
@@ -592,6 +593,7 @@ mod imp {
 // <https://github.com/apple/swift/blob/swift-5.10-RELEASE/stdlib/public/runtime/CrashHandlerMacOS.cpp>
 #[cfg(not(any(
     target_os = "linux",
+    target_os = "android",
     target_os = "freebsd",
     target_os = "hurd",
     target_os = "macos",

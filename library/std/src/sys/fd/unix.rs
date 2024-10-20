@@ -232,6 +232,7 @@ impl FileDesc {
 
     // We support some old Android versions that do not have `preadv` in libc,
     // so we use weak linkage and fallback to a direct syscall if not available.
+    // Added in API level 24.
     //
     // On 32-bit targets, we don't want to deal with weird ABI issues around
     // passing 64-bits parameters to syscalls, so we fallback to the default
@@ -439,6 +440,7 @@ impl FileDesc {
 
     // We support some old Android versions that do not have `pwritev` in libc,
     // so we use weak linkage and fallback to a direct syscall if not available.
+    // Added in API level 24.
     //
     // On 32-bit targets, we don't want to deal with weird ABI issues around
     // passing 64-bits parameters to syscalls, so we fallback to the default
@@ -558,7 +560,7 @@ impl FileDesc {
         target_os = "emscripten",
         target_os = "fuchsia",
         target_os = "l4re",
-        target_os = "linux",
+        target_os = "linux", // TODO: maybe
         target_os = "cygwin",
         target_os = "haiku",
         target_os = "redox",
@@ -582,7 +584,7 @@ impl FileDesc {
         Ok(())
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(target_os = "linux")] // TODO: maybe?
     pub fn set_nonblocking(&self, nonblocking: bool) -> io::Result<()> {
         unsafe {
             let v = nonblocking as libc::c_int;
