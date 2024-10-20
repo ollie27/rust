@@ -358,22 +358,13 @@ impl Command {
             //
             // -Zon-broken-pipe is an opportunity to change the default here.
             if !crate::sys::pal::on_broken_pipe_flag_used() {
-                #[cfg(target_os = "android")] // see issue #88585
-                {
-                    let mut action: libc::sigaction = mem::zeroed();
-                    action.sa_sigaction = libc::SIG_DFL;
-                    cvt(libc::sigaction(libc::SIGPIPE, &action, crate::ptr::null_mut()))?;
-                }
-                #[cfg(not(target_os = "android"))]
-                {
-                    let ret = sys::signal(libc::SIGPIPE, libc::SIG_DFL);
-                    if ret == libc::SIG_ERR {
-                        return Err(io::Error::last_os_error());
-                    }
+                let ret = libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+                if ret == libc::SIG_ERR {
+                    return Err(io::Error::last_os_error());
                 }
                 #[cfg(target_os = "hurd")]
                 {
-                    let ret = sys::signal(libc::SIGLOST, libc::SIG_DFL);
+                    let ret = libc::signal(libc::SIGLOST, libc::SIG_DFL);
                     if ret == libc::SIG_ERR {
                         return Err(io::Error::last_os_error());
                     }
@@ -618,11 +609,11 @@ impl Command {
             // -Zon-broken-pipe is an opportunity to change the default here.
             if !on_broken_pipe_flag_used() {
                 let mut default_set = MaybeUninit::<libc::sigset_t>::uninit();
-                cvt(sigemptyset(default_set.as_mut_ptr()))?;
-                cvt(sigaddset(default_set.as_mut_ptr(), libc::SIGPIPE))?;
+                cvt(libc::sigemptyset(default_set.as_mut_ptr()))?;
+                cvt(libc::sigaddset(default_set.as_mut_ptr(), libc::SIGPIPE))?;
                 #[cfg(target_os = "hurd")]
                 {
-                    cvt(sigaddset(default_set.as_mut_ptr(), libc::SIGLOST))?;
+                    cvt(libc::sigaddset(default_set.as_mut_ptr(), libc::SIGLOST))?;
                 }
                 cvt_nz(libc::posix_spawnattr_setsigdefault(
                     attrs.0.as_mut_ptr(),

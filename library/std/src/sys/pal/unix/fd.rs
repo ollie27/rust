@@ -205,6 +205,7 @@ impl FileDesc {
 
     // We support some old Android versions that do not have `preadv` in libc,
     // so we use weak linkage and fallback to a direct syscall if not available.
+    // Added in API level 24.
     //
     // On 32-bit targets, we don't want to deal with weird ABI issues around
     // passing 64-bits parameters to syscalls, so we fallback to the default

@@ -9,7 +9,6 @@ pub use self::rand::hashmap_random_keys;
 pub mod weak;
 
 pub mod alloc;
-pub mod android;
 pub mod args;
 pub mod env;
 pub mod fd;
@@ -228,12 +227,6 @@ pub(crate) fn on_broken_pipe_flag_used() -> bool {
 pub unsafe fn cleanup() {
     stack_overflow::cleanup();
 }
-
-#[cfg(target_os = "android")]
-pub use crate::sys::android::signal;
-#[allow(unused_imports)]
-#[cfg(not(target_os = "android"))]
-pub use libc::signal;
 
 #[inline]
 pub(crate) fn is_interrupted(errno: i32) -> bool {

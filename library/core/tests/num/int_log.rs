@@ -75,12 +75,8 @@ fn checked_ilog2() {
             assert_eq!(i.checked_ilog2(), Some((i as f32).log2() as u32));
         }
     }
-}
 
-// Validate cases that fail on Android's imprecise float ilog2 implementation.
-#[test]
-#[cfg(not(target_os = "android"))]
-fn checked_ilog2_not_android() {
+    // Validate cases that used to fail on Android
     assert_eq!(8192u16.checked_ilog2(), Some((8192f32).log2() as u32));
     assert_eq!(32768u16.checked_ilog2(), Some((32768f32).log2() as u32));
     assert_eq!(8192i16.checked_ilog2(), Some((8192f32).log2() as u32));
