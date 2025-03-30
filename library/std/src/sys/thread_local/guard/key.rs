@@ -2,6 +2,7 @@
 //! destructors for native TLS. Instead, we use one TLS key with a destructor
 //! that will run all native TLS destructors in the destructor list.
 
+use crate::ffi::c_void;
 use crate::ptr;
 use crate::sys::thread_local::key::{LazyKey, set};
 
@@ -17,7 +18,7 @@ pub fn enable() {
         set(DTORS.force(), ptr::without_provenance_mut(1));
     }
 
-    unsafe extern "C" fn run(_: *mut u8) {
+    unsafe extern "C" fn run(_: *mut c_void) {
         unsafe {
             destructors::run();
             // On platforms with `__cxa_thread_atexit_impl`, `destructors::run`
@@ -36,14 +37,14 @@ pub fn enable() {
 /// the next round of destruction inside the TLS destructors.
 #[cfg(not(target_thread_local))]
 pub fn enable() {
-    const DEFER: *mut u8 = ptr::without_provenance_mut(1);
-    const RUN: *mut u8 = ptr::without_provenance_mut(2);
+    const DEFER: *mut c_void = ptr::without_provenance_mut(1);
+    const RUN: *mut c_void = ptr::without_provenance_mut(2);
 
     static CLEANUP: LazyKey = LazyKey::new(Some(run));
 
     unsafe { set(CLEANUP.force(), DEFER) }
 
-    unsafe extern "C" fn run(state: *mut u8) {
+    unsafe extern "C" fn run(state: *mut c_void) {
         if state == DEFER {
             // Make sure that this function is run again in the next round of
             // TLS destruction. If there is no futher round, there will be leaks,

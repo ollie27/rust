@@ -25,6 +25,7 @@
 //        of keys is [limited to 1088](https://learn.microsoft.com/en-us/windows/win32/ProcThread/thread-local-storage).
 
 use crate::cell::UnsafeCell;
+use crate::ffi::c_void;
 use crate::ptr;
 use crate::sync::atomic::Ordering::{AcqRel, Acquire, Relaxed, Release};
 use crate::sync::atomic::{AtomicPtr, AtomicU32};
@@ -32,7 +33,7 @@ use crate::sys::c;
 use crate::sys::thread_local::guard;
 
 pub type Key = u32;
-type Dtor = unsafe extern "C" fn(*mut u8);
+type Dtor = unsafe extern "C" fn(*mut c_void);
 
 pub struct LazyKey {
     /// The key value shifted up by one. Since TLS_OUT_OF_INDEXES == u32::MAX
@@ -132,14 +133,14 @@ unsafe impl Send for LazyKey {}
 unsafe impl Sync for LazyKey {}
 
 #[inline]
-pub unsafe fn set(key: Key, val: *mut u8) {
-    let r = unsafe { c::TlsSetValue(key, val.cast()) };
+pub unsafe fn set(key: Key, val: *mut c_void) {
+    let r = unsafe { c::TlsSetValue(key, val) };
     debug_assert_eq!(r, c::TRUE);
 }
 
 #[inline]
-pub unsafe fn get(key: Key) -> *mut u8 {
-    unsafe { c::TlsGetValue(key).cast() }
+pub unsafe fn get(key: Key) -> *mut c_void {
+    unsafe { c::TlsGetValue(key) }
 }
 
 static DTORS: AtomicPtr<LazyKey> = AtomicPtr::new(ptr::null_mut());
@@ -191,7 +192,7 @@ pub unsafe fn run_dtors() {
             if !ptr.is_null() {
                 unsafe {
                     c::TlsSetValue(key, ptr::null_mut());
-                    dtor(ptr as *mut _);
+                    dtor(ptr);
                     any_run = true;
                 }
             }

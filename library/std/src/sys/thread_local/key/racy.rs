@@ -6,6 +6,7 @@
 //! should be more lightweight and avoids circular dependencies with the rest of
 //! `std`.
 
+use crate::ffi::c_void;
 use crate::sync::atomic::{self, AtomicUsize, Ordering};
 
 /// A type for TLS keys that are statically allocated.
@@ -16,7 +17,7 @@ pub struct LazyKey {
     /// Inner static TLS key (internals).
     key: AtomicUsize,
     /// Destructor for the TLS value.
-    dtor: Option<unsafe extern "C" fn(*mut u8)>,
+    dtor: Option<unsafe extern "C" fn(*mut c_void)>,
 }
 
 // Define a sentinel value that is likely not to be returned
@@ -31,7 +32,7 @@ const KEY_SENTVAL: usize = libc::PTHREAD_KEYS_MAX + 1;
 
 impl LazyKey {
     #[rustc_const_unstable(feature = "thread_local_internals", issue = "none")]
-    pub const fn new(dtor: Option<unsafe extern "C" fn(*mut u8)>) -> LazyKey {
+    pub const fn new(dtor: Option<unsafe extern "C" fn(*mut c_void)>) -> LazyKey {
         LazyKey { key: atomic::AtomicUsize::new(KEY_SENTVAL), dtor }
     }
 

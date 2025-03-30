@@ -1,6 +1,7 @@
 use super::key::{Key, LazyKey, get, set};
 use super::{abort_on_dtor_unwind, guard};
 use crate::cell::Cell;
+use crate::ffi::c_void;
 use crate::marker::PhantomData;
 use crate::ptr;
 
@@ -107,7 +108,7 @@ impl<T: 'static> Storage<T> {
         // * the value is stored under the key that it contains.
         let old = unsafe {
             let old = get(key) as *mut Value<T>;
-            set(key, ptr as *mut u8);
+            set(key, ptr as *mut c_void);
             old
         };
 
@@ -125,7 +126,7 @@ impl<T: 'static> Storage<T> {
     }
 }
 
-unsafe extern "C" fn destroy_value<T: 'static>(ptr: *mut u8) {
+unsafe extern "C" fn destroy_value<T: 'static>(ptr: *mut c_void) {
     // SAFETY:
     //
     // The OS TLS ensures that this key contains a null value when this
@@ -167,11 +168,11 @@ impl LocalPointer {
         LocalPointer { key: LazyKey::new(None) }
     }
 
-    pub fn get(&'static self) -> *mut () {
-        unsafe { get(self.key.force()) as *mut () }
+    pub fn get(&'static self) -> *mut c_void {
+        unsafe { get(self.key.force()) }
     }
 
-    pub fn set(&'static self, p: *mut ()) {
-        unsafe { set(self.key.force(), p as *mut u8) }
+    pub fn set(&'static self, p: *mut c_void) {
+        unsafe { set(self.key.force(), p) }
     }
 }
