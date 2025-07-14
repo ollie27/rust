@@ -29,6 +29,7 @@ impl Drop for Handler {
     not(miri),
     any(
         target_os = "linux",
+        target_os = "android", // TODO: does android not have a stack overflow handler atm? https://github.com/rust-lang/rust/issues/124823
         target_os = "freebsd",
         target_os = "hurd",
         target_os = "macos",
@@ -47,6 +48,7 @@ mod thread_info;
     not(miri),
     any(
         target_os = "linux",
+        target_os = "android", // TODO: does android not have a stack overflow handler atm? https://github.com/rust-lang/rust/issues/124823
         target_os = "freebsd",
         target_os = "hurd",
         target_os = "macos",
@@ -105,8 +107,17 @@ mod imp {
         info: *mut libc::siginfo_t,
         _data: *mut libc::c_void,
     ) {
+        if true {
+            rtprintpanic!("\nfault at '{info:p}'\n");
+            rtabort!("fault");
+        }
         // SAFETY: this pointer is provided by the system and will always point to a valid `siginfo_t`.
         let fault_addr = unsafe { (*info).si_addr().addr() };
+
+        if true {
+            rtprintpanic!("\nfault at '{fault_addr}'\n");
+            rtabort!("fault");
+        }
 
         // `with_current_info` expects that the process aborts after it is
         // called. If the signal was not caused by a memory access, this might
@@ -192,7 +203,7 @@ mod imp {
         #[cfg(any(
             target_os = "openbsd",
             target_os = "netbsd",
-            target_os = "linux",
+            target_os = "linux", // TODO: maybe
             target_os = "dragonfly",
         ))]
         let flags = MAP_PRIVATE | MAP_ANON | libc::MAP_STACK;
@@ -393,7 +404,7 @@ mod imp {
 
         unsafe {
             // this way someone on any unix-y OS can check that all these compile
-            if cfg!(all(target_os = "linux", not(target_env = "musl"))) {
+            if cfg!(any(all(target_os = "linux", not(target_env = "musl")), target_os = "android")) {
                 install_main_guard_linux(page_size)
             } else if cfg!(all(target_os = "linux", target_env = "musl")) {
                 install_main_guard_linux_musl(page_size)
@@ -619,6 +630,7 @@ mod imp {
     miri,
     not(any(
         target_os = "linux",
+        target_os = "android",
         target_os = "freebsd",
         target_os = "hurd",
         target_os = "macos",

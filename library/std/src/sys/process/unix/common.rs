@@ -30,51 +30,6 @@ cfg_if::cfg_if! {
     }
 }
 
-// Android with api less than 21 define sig* functions inline, so it is not
-// available for dynamic link. Implementing sigemptyset and sigaddset allow us
-// to support older Android version (independent of libc version).
-// The following implementations are based on
-// https://github.com/aosp-mirror/platform_bionic/blob/ad8dcd6023294b646e5a8288c0ed431b0845da49/libc/include/android/legacy_signal_inlines.h
-cfg_if::cfg_if! {
-    if #[cfg(target_os = "android")] {
-        #[allow(dead_code)]
-        pub unsafe fn sigemptyset(set: *mut libc::sigset_t) -> libc::c_int {
-            set.write_bytes(0u8, 1);
-            return 0;
-        }
-
-        #[allow(dead_code)]
-        pub unsafe fn sigaddset(set: *mut libc::sigset_t, signum: libc::c_int) -> libc::c_int {
-            use crate::slice;
-            use libc::{c_ulong, sigset_t};
-
-            // The implementations from bionic (android libc) type pun `sigset_t` as an
-            // array of `c_ulong`. This works, but lets add a smoke check to make sure
-            // that doesn't change.
-            const _: () = assert!(
-                align_of::<c_ulong>() == align_of::<sigset_t>()
-                    && (size_of::<sigset_t>() % size_of::<c_ulong>()) == 0
-            );
-
-            let bit = (signum - 1) as usize;
-            if set.is_null() || bit >= (8 * size_of::<sigset_t>()) {
-                crate::sys::pal::os::set_errno(libc::EINVAL);
-                return -1;
-            }
-            let raw = slice::from_raw_parts_mut(
-                set as *mut c_ulong,
-                size_of::<sigset_t>() / size_of::<c_ulong>(),
-            );
-            const LONG_BIT: usize = size_of::<c_ulong>() * 8;
-            raw[bit / LONG_BIT] |= 1 << (bit % LONG_BIT);
-            return 0;
-        }
-    } else {
-        #[allow(unused_imports)]
-        pub use libc::{sigemptyset, sigaddset};
-    }
-}
-
 ////////////////////////////////////////////////////////////////////////////////
 // Command
 ////////////////////////////////////////////////////////////////////////////////
@@ -183,7 +138,7 @@ impl Command {
             stdin: None,
             stdout: None,
             stderr: None,
-            #[cfg(target_os = "linux")]
+            #[cfg(target_os = "linux")] // TODO: is pidfd available on android?
             create_pidfd: false,
             pgroup: None,
             setsid: false,

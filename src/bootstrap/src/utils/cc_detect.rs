@@ -257,7 +257,7 @@ pub(crate) fn ndk_compiler(compiler: Language, triple: &str, ndk: &Path) -> Path
 
     // The earliest API supported by NDK r26d is 21.
     let api_level = "21";
-    let compiler = format!("{}{}-{}", triple_translated, api_level, compiler.clang());
+    let compiler = format!("{}{}-{}.cmd", triple_translated, api_level, compiler.clang());
     let host_tag = if cfg!(target_os = "macos") {
         // The NDK uses universal binaries, so this is correct even on ARM.
         "darwin-x86_64"

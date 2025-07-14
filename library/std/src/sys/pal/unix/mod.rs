@@ -185,10 +185,10 @@ pub unsafe fn init(argc: isize, argv: *const *const u8, sigpipe: u8) {
                 ON_BROKEN_PIPE_FLAG_USED.store(true, crate::sync::atomic::Ordering::Relaxed);
             }
             if let Some(handler) = handler {
-                rtassert!(signal(libc::SIGPIPE, handler) != libc::SIG_ERR);
+                rtassert!(libc::signal(libc::SIGPIPE, handler) != libc::SIG_ERR);
                 #[cfg(target_os = "hurd")]
                 {
-                    rtassert!(signal(libc::SIGLOST, handler) != libc::SIG_ERR);
+                    rtassert!(libc::signal(libc::SIGLOST, handler) != libc::SIG_ERR);
                 }
             }
         }
@@ -225,9 +225,6 @@ pub(crate) fn on_broken_pipe_flag_used() -> bool {
 pub unsafe fn cleanup() {
     stack_overflow::cleanup();
 }
-
-#[allow(unused_imports)]
-pub use libc::signal;
 
 #[inline]
 pub(crate) fn is_interrupted(errno: i32) -> bool {

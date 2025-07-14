@@ -595,7 +595,7 @@ impl Socket {
         self.0.set_nonblocking(nonblocking)
     }
 
-    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))]
+    #[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "openbsd"))] // TODO: maybe
     pub fn set_mark(&self, mark: u32) -> io::Result<()> {
         #[cfg(target_os = "linux")]
         let option = libc::SO_MARK;

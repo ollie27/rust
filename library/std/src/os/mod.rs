@@ -123,7 +123,7 @@ pub mod windows;
 // Others.
 #[cfg(target_os = "aix")]
 pub mod aix;
-#[cfg(target_os = "android")]
+#[cfg(target_os = "android")] // TODO: maybe just use linux one
 pub mod android;
 #[cfg(target_os = "cygwin")]
 pub mod cygwin;

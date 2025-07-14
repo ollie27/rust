@@ -105,34 +105,19 @@ impl Thread {
         debug_assert_eq!(ret, 0);
     }
 
-    #[cfg(target_os = "android")]
-    pub fn set_name(name: &CStr) {
-        const PR_SET_NAME: libc::c_int = 15;
-        unsafe {
-            let res = libc::prctl(
-                PR_SET_NAME,
-                name.as_ptr(),
-                0 as libc::c_ulong,
-                0 as libc::c_ulong,
-                0 as libc::c_ulong,
-            );
-            // We have no good way of propagating errors here, but in debug-builds let's check that this actually worked.
-            debug_assert_eq!(res, 0);
-        }
-    }
-
     #[cfg(any(
         target_os = "linux",
         target_os = "freebsd",
         target_os = "dragonfly",
         target_os = "nuttx",
-        target_os = "cygwin"
+        target_os = "cygwin",
+        target_os = "android",
     ))]
     pub fn set_name(name: &CStr) {
         unsafe {
             cfg_if::cfg_if! {
-                if #[cfg(any(target_os = "linux", target_os = "cygwin"))] {
-                    // Linux and Cygwin limits the allowed length of the name.
+                if #[cfg(any(target_os = "linux", target_os = "cygwin", target_os = "android"))] {
+                    // Linux, Cygwin and Android limit the allowed length of the name.
                     const TASK_COMM_LEN: usize = 16;
                     let name = truncate_cstr::<{ TASK_COMM_LEN }>(name);
                 } else {
@@ -141,6 +126,7 @@ impl Thread {
             };
             // Available since glibc 2.12, musl 1.1.16, and uClibc 1.0.20 for Linux,
             // FreeBSD 12.2 and 13.0, and DragonFly BSD 6.0.
+            // TODO: when on android?
             let res = libc::pthread_setname_np(libc::pthread_self(), name.as_ptr());
             // We have no good way of propagating errors here, but in debug-builds let's check that this actually worked.
             debug_assert_eq!(res, 0);
@@ -390,6 +376,7 @@ impl Drop for Thread {
 
 #[cfg(any(
     target_os = "linux",
+    target_os = "android",
     target_os = "nto",
     target_os = "solaris",
     target_os = "illumos",
