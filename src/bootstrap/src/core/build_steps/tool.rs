@@ -773,7 +773,7 @@ impl Step for Rustdoc {
                 artifact_kind: ToolArtifactKind::Binary,
             });
 
-        // don't create a stage0-sysroot/bin directory.
+        // don't create a stage0/bin directory.
         if target_compiler.stage > 0 {
             if builder.config.rust_debuginfo_level_tools == DebuginfoLevel::None {
                 // Due to LTO a lot of debug info from C++ dependencies such as jemalloc can make it into

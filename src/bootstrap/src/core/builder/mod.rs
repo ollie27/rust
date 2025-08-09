@@ -913,7 +913,7 @@ impl Step for Libdir {
         if !builder.config.dry_run() {
             // Avoid deleting the `rustlib/` directory we just copied (in `impl Step for
             // Sysroot`).
-            if !builder.download_rustc() {
+            if !builder.download_rustc() && self.compiler.stage != 0 {
                 let sysroot_target_libdir = sysroot.join(self.target).join("lib");
                 builder.verbose(|| {
                     eprintln!(

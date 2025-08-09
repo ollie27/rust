@@ -129,20 +129,6 @@ build/
     stageN-rustc/
     stageN-tools/
 
-    # This is a special case of the above directories, **not** filled in via
-    # Cargo but rather the build system itself. The stage0 compiler already has
-    # a set of target libraries for its own host triple (in its own sysroot)
-    # inside of stage0/. When we run the stage0 compiler to bootstrap more
-    # things, however, we don't want to use any of these libraries (as those are
-    # the ones that we're building). So essentially, when the stage1 compiler is
-    # being compiled (e.g. after libstd has been built), *this* is used as the
-    # sysroot for the stage0 compiler being run.
-    #
-    # Basically, this directory is just a temporary artifact used to configure the
-    # stage0 compiler to ensure that the libstd that we just built is used to
-    # compile the stage1 compiler.
-    stage0-sysroot/lib/
-
     # These output directories are intended to be standalone working
     # implementations of the compiler (corresponding to each stage). The build
     # system will link (using hard links) output from stageN-{std,rustc} into
