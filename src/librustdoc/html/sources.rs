@@ -1,7 +1,7 @@
 use std::cell::RefCell;
 use std::ffi::OsStr;
 use std::path::{Component, Path, PathBuf};
-use std::{fmt, fs};
+use std::fmt;
 
 use askama::Template;
 use rustc_data_structures::fx::{FxHashSet, FxIndexMap};
@@ -15,7 +15,6 @@ use super::render::Context;
 use super::{highlight, layout};
 use crate::clean;
 use crate::clean::utils::has_doc_flag;
-use crate::docfs::PathError;
 use crate::error::Error;
 use crate::visit::DocVisitor;
 
@@ -132,7 +131,7 @@ impl DocVisitor<'_> for SourceCollector<'_, '_> {
         // If we're not rendering sources, there's nothing to do.
         // If we're including source files, and we haven't seen this file yet,
         // then we need to render it out to the filesystem.
-        if let Some(filename) = filename_real_and_local(span, sess) {
+        if span.cnum(sess) == LOCAL_CRATE && let ref filename@FileName::Real(ref real_filename) = span.filename(sess) {
             let span = span.inner();
             let pos = sess.source_map().lookup_source_file(span.lo());
             let file_span = span.with_lo(pos.start_pos).with_hi(pos.end_position());
@@ -141,14 +140,14 @@ impl DocVisitor<'_> for SourceCollector<'_, '_> {
             // something like that), so just don't include sources for the
             // entire crate. The other option is maintaining this mapping on a
             // per-file basis, but that's probably not worth it...
-            self.cx.info.include_sources = match self.emit_source(&filename, file_span) {
+            self.cx.info.include_sources = match self.emit_source(&real_filename, file_span, &filename) {
                 Ok(()) => true,
                 Err(e) => {
                     self.cx.shared.tcx.dcx().span_err(
                         span,
                         format!(
                             "failed to render source code for `{filename}`: {e}",
-                            filename = filename.to_string_lossy(FileNameDisplayPreference::Local),
+                            filename = real_filename.to_string_lossy(FileNameDisplayPreference::Local),
                         ),
                     );
                     false
@@ -166,6 +165,7 @@ impl SourceCollector<'_, '_> {
         &mut self,
         file: &RealFileName,
         file_span: rustc_span::Span,
+        filename: &FileName,
     ) -> Result<(), Error> {
         let p = if let Some(local_path) = file.local_path() {
             local_path.to_path_buf()
@@ -177,15 +177,7 @@ impl SourceCollector<'_, '_> {
             return Ok(());
         }
 
-        let contents = match fs::read_to_string(&p) {
-            Ok(contents) => contents,
-            Err(e) => {
-                return Err(Error::new(e, &p));
-            }
-        };
-
-        // Remove the utf-8 BOM if any
-        let contents = contents.strip_prefix('\u{feff}').unwrap_or(&contents);
+        let contents = &self.cx.tcx().sess.source_map().get_source_file(filename).unwrap().src;
 
         let shared = &self.cx.shared;
         // Create the intermediate directories
@@ -246,7 +238,7 @@ impl SourceCollector<'_, '_> {
             fmt::from_fn(|f| {
                 print_src(
                     f,
-                    contents,
+                    contents.as_ref().unwrap(),
                     file_span,
                     self.cx,
                     &root_path,
