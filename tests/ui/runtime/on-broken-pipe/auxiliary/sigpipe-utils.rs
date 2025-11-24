@@ -14,7 +14,6 @@ pub fn assert_sigpipe_handler(expected_handler: SignalHandler) {
         target_os = "emscripten",
         target_os = "fuchsia",
         target_os = "horizon",
-        target_os = "android",
     )))]
     {
         let actual = unsafe {

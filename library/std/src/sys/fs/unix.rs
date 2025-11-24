@@ -89,8 +89,6 @@ pub use crate::sys::fs::common::exists;
 use crate::sys::time::SystemTime;
 #[cfg(all(target_os = "linux", target_env = "gnu"))]
 use crate::sys::weak::syscall;
-#[cfg(target_os = "android")]
-use crate::sys::weak::weak;
 use crate::sys::{cvt, cvt_r};
 use crate::sys_common::{AsInner, AsInnerMut, FromInner, IntoInner};
 use crate::{mem, ptr};
@@ -104,7 +102,7 @@ pub struct File(FileDesc);
 macro_rules! cfg_has_statx {
     ({ $($then_tt:tt)* } else { $($else_tt:tt)* }) => {
         cfg_select! {
-            all(target_os = "linux", target_env = "gnu") => {
+            all(target_os = "linux", target_env = "gnu") => { // TODO: maybe https://github.com/boostorg/filesystem/issues/229
                 $($then_tt)*
             }
             _ => {
@@ -113,7 +111,7 @@ macro_rules! cfg_has_statx {
         }
     };
     ($($block_inner:tt)*) => {
-        #[cfg(all(target_os = "linux", target_env = "gnu"))]
+        #[cfg(all(target_os = "linux", target_env = "gnu"))] // TODO: maybe https://github.com/boostorg/filesystem/issues/229
         {
             $($block_inner)*
         }
@@ -1286,6 +1284,7 @@ impl File {
     }
 
     #[cfg(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1309,6 +1308,7 @@ impl File {
     }
 
     #[cfg(not(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1323,6 +1323,7 @@ impl File {
     }
 
     #[cfg(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1346,6 +1347,7 @@ impl File {
     }
 
     #[cfg(not(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1360,6 +1362,7 @@ impl File {
     }
 
     #[cfg(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1399,6 +1402,7 @@ impl File {
     }
 
     #[cfg(not(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1416,6 +1420,7 @@ impl File {
     }
 
     #[cfg(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1455,6 +1460,7 @@ impl File {
     }
 
     #[cfg(not(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1472,6 +1478,7 @@ impl File {
     }
 
     #[cfg(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1495,6 +1502,7 @@ impl File {
     }
 
     #[cfg(not(any(
+        target_os = "android",
         target_os = "freebsd",
         target_os = "fuchsia",
         target_os = "linux",
@@ -1661,24 +1669,6 @@ impl File {
                     0
                 ) })?;
                 Ok(())
-            }
-            target_os = "android" => {
-                let times = [to_timespec(times.accessed)?, to_timespec(times.modified)?];
-                // futimens requires Android API level 19
-                cvt(unsafe {
-                    weak!(
-                        fn futimens(fd: c_int, times: *const libc::timespec) -> c_int;
-                    );
-                    match futimens.get() {
-                        Some(futimens) => futimens(self.as_raw_fd(), times.as_ptr()),
-                        None => return Err(io::const_error!(
-                            io::ErrorKind::Unsupported,
-                            "setting file times requires Android API level >= 19",
-                        )),
-                    }
-                })?;
-                Ok(())
-            }
             _ => {
                 #[cfg(all(target_os = "linux", target_env = "gnu", target_pointer_width = "32", not(target_arch = "riscv32")))]
                 {
@@ -1780,7 +1770,7 @@ impl FromRawFd for File {
 
 impl fmt::Debug for File {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        #[cfg(any(target_os = "linux", target_os = "illumos", target_os = "solaris"))]
+        #[cfg(any(target_os = "linux", target_os = "illumos", target_os = "solaris"))] // TODO: probably
         fn get_path(fd: c_int) -> Option<PathBuf> {
             let mut p = PathBuf::from("/proc/self/fd");
             p.push(&fd.to_string());
@@ -2006,12 +1996,10 @@ pub fn symlink(original: &CStr, link: &CStr) -> io::Result<()> {
 
 pub fn link(original: &CStr, link: &CStr) -> io::Result<()> {
     cfg_select! {
-        any(target_os = "vxworks", target_os = "redox", target_os = "android", target_os = "espidf", target_os = "horizon", target_os = "vita", target_env = "nto70") => {
+        any(target_os = "vxworks", target_os = "redox", target_os = "espidf", target_os = "horizon", target_os = "vita", target_env = "nto70") => {
             // VxWorks, Redox and ESP-IDF lack `linkat`, so use `link` instead. POSIX leaves
             // it implementation-defined whether `link` follows symlinks, so rely on the
             // `symlink_hard_link` test in library/std/src/fs/tests.rs to check the behavior.
-            // Android has `linkat` on newer versions, but we happen to know `link`
-            // always has the correct behavior, so it's here as well.
             cvt(unsafe { libc::link(original.as_ptr(), link.as_ptr()) })?;
         }
         _ => {

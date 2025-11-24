@@ -528,13 +528,6 @@ mod c {
             sources.extend(&[("__emutls_get_address", "emutls.c")]);
         }
 
-        // Work around a bug in the NDK headers (fixed in
-        // https://r.android.com/2038949 which will be released in a future
-        // NDK version) by providing a definition of LONG_BIT.
-        if target.os == "android" {
-            cfg.define("LONG_BIT", "(8 * sizeof(long))");
-        }
-
         // OpenHarmony also uses emulated TLS.
         if target.env == "ohos" {
             sources.extend(&[("__emutls_get_address", "emutls.c")]);
