@@ -1132,6 +1132,238 @@ pub fn cosf64(x: f64) -> f64;
 #[rustc_nounwind]
 pub fn cosf128(x: f128) -> f128;
 
+/// Returns the tangent of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::tan`](../../std/primitive.f16.html#method.tan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanf16(x: f16) -> f16;
+/// Returns the tangent of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::tan`](../../std/primitive.f32.html#method.tan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanf32(x: f32) -> f32;
+/// Returns the tangent of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::tan`](../../std/primitive.f64.html#method.tan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanf64(x: f64) -> f64;
+/// Returns the tangent of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::tan`](../../std/primitive.f128.html#method.tan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanf128(x: f128) -> f128;
+
+/// Returns the arcsine of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::asin`](../../std/primitive.f16.html#method.asin)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn asinf16(x: f16) -> f16;
+/// Returns the arcsine of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::asin`](../../std/primitive.f32.html#method.asin)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn asinf32(x: f32) -> f32;
+/// Returns the arcsine of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::asin`](../../std/primitive.f64.html#method.asin)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn asinf64(x: f64) -> f64;
+/// Returns the arcsine of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::asin`](../../std/primitive.f128.html#method.asin)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn asinf128(x: f128) -> f128;
+
+/// Returns the arccosine of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::acos`](../../std/primitive.f16.html#method.acos)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn acosf16(x: f16) -> f16;
+/// Returns the arccosine of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::acos`](../../std/primitive.f32.html#method.acos)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn acosf32(x: f32) -> f32;
+/// Returns the arccosine of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::acos`](../../std/primitive.f64.html#method.acos)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn acosf64(x: f64) -> f64;
+/// Returns the arccosine of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::acos`](../../std/primitive.f128.html#method.acos)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn acosf128(x: f128) -> f128;
+
+/// Returns the arctangent of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::atan`](../../std/primitive.f16.html#method.atan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atanf16(x: f16) -> f16;
+/// Returns the arctangent of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::atan`](../../std/primitive.f32.html#method.atan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atanf32(x: f32) -> f32;
+/// Returns the arctangent of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::atan`](../../std/primitive.f64.html#method.atan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atanf64(x: f64) -> f64;
+/// Returns the arctangent of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::atan`](../../std/primitive.f128.html#method.atan)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atanf128(x: f128) -> f128;
+
+/// Returns the four quadrant arctangent of two `f16`s.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::atan2`](../../std/primitive.f16.html#method.atan2)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atan2f16(x: f16, y: f16) -> f16;
+/// Returns the four quadrant arctangent of two `f32`s.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::atan2`](../../std/primitive.f32.html#method.atan2)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atan2f32(x: f32, y: f32) -> f32;
+/// Returns the four quadrant arctangent of two `f64`s.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::atan2`](../../std/primitive.f64.html#method.atan2)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atan2f64(x: f64, y: f64) -> f64;
+/// Returns the four quadrant arctangent of two `f128`s.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::atan2`](../../std/primitive.f128.html#method.atan2)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn atan2f128(x: f128, y: f128) -> f128;
+
+/// Returns the hyperbolic sine of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::sinh`](../../std/primitive.f16.html#method.sinh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn sinhf16(x: f16) -> f16;
+/// Returns the hyperbolic sine of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::sinh`](../../std/primitive.f32.html#method.sinh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn sinhf32(x: f32) -> f32;
+/// Returns the hyperbolic sine of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::sinh`](../../std/primitive.f64.html#method.sinh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn sinhf64(x: f64) -> f64;
+/// Returns the hyperbolic sine of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::sinh`](../../std/primitive.f128.html#method.sinh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn sinhf128(x: f128) -> f128;
+
+/// Returns the hyperbolic cosine of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::cosh`](../../std/primitive.f16.html#method.cosh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn coshf16(x: f16) -> f16;
+/// Returns the hyperbolic cosine of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::cosh`](../../std/primitive.f32.html#method.cosh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn coshf32(x: f32) -> f32;
+/// Returns the hyperbolic cosine of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::cosh`](../../std/primitive.f64.html#method.cosh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn coshf64(x: f64) -> f64;
+/// Returns the hyperbolic cosine of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::cosh`](../../std/primitive.f128.html#method.cosh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn coshf128(x: f128) -> f128;
+
+/// Returns the hyperbolic tangent of an `f16`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f16::tanh`](../../std/primitive.f16.html#method.tanh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanhf16(x: f16) -> f16;
+/// Returns the hyperbolic tangent of an `f32`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f32::tanh`](../../std/primitive.f32.html#method.tanh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanhf32(x: f32) -> f32;
+/// Returns the hyperbolic tangent of an `f64`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f64::tanh`](../../std/primitive.f64.html#method.tanh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanhf64(x: f64) -> f64;
+/// Returns the hyperbolic tangent of an `f128`.
+///
+/// The stabilized version of this intrinsic is
+/// [`f128::tanh`](../../std/primitive.f128.html#method.tanh)
+#[rustc_intrinsic]
+#[rustc_nounwind]
+pub fn tanhf128(x: f128) -> f128;
+
 /// Raises an `f16` to an `f16` power.
 ///
 /// The stabilized version of this intrinsic is

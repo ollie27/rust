@@ -446,7 +446,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn tan(self) -> f128 {
-        cmath::tanf128(self)
+        intrinsics::tanf128(self)
     }
 
     /// Computes the arcsine of a number. Return value is in radians in
@@ -482,7 +482,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn asin(self) -> f128 {
-        cmath::asinf128(self)
+        intrinsics::asinf128(self)
     }
 
     /// Computes the arccosine of a number. Return value is in radians in
@@ -518,7 +518,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn acos(self) -> f128 {
-        cmath::acosf128(self)
+        intrinsics::acosf128(self)
     }
 
     /// Computes the arctangent of a number. Return value is in radians in the
@@ -553,7 +553,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn atan(self) -> f128 {
-        cmath::atanf128(self)
+        intrinsics::atanf128(self)
     }
 
     /// Computes the four quadrant arctangent of `self` (`y`) and `other` (`x`) in radians.
@@ -602,7 +602,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn atan2(self, other: f128) -> f128 {
-        cmath::atan2f128(self, other)
+        intrinsics::atan2f128(self, other)
     }
 
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
@@ -758,7 +758,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn sinh(self) -> f128 {
-        cmath::sinhf128(self)
+        intrinsics::sinhf128(self)
     }
 
     /// Hyperbolic cosine function.
@@ -794,7 +794,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn cosh(self) -> f128 {
-        cmath::coshf128(self)
+        intrinsics::coshf128(self)
     }
 
     /// Hyperbolic tangent function.
@@ -830,7 +830,7 @@ impl f128 {
     #[unstable(feature = "f128", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn tanh(self) -> f128 {
-        cmath::tanhf128(self)
+        intrinsics::tanhf128(self)
     }
 
     /// Inverse hyperbolic sine function.

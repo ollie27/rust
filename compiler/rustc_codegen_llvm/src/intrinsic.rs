@@ -57,6 +57,46 @@ fn call_simple_intrinsic<'ll, 'tcx>(
         sym::cosf64 => ("llvm.cos", &[bx.type_f64()]),
         sym::cosf128 => ("llvm.cos", &[bx.type_f128()]),
 
+        sym::tanf16 => ("llvm.tan", &[bx.type_f16()]),
+        sym::tanf32 => ("llvm.tan", &[bx.type_f32()]),
+        sym::tanf64 => ("llvm.tan", &[bx.type_f64()]),
+        sym::tanf128 => ("llvm.tan", &[bx.type_f128()]),
+
+        sym::asinf16 => ("llvm.asin", &[bx.type_f16()]),
+        sym::asinf32 => ("llvm.asin", &[bx.type_f32()]),
+        sym::asinf64 => ("llvm.asin", &[bx.type_f64()]),
+        sym::asinf128 => ("llvm.asin", &[bx.type_f128()]),
+
+        sym::acosf16 => ("llvm.acos", &[bx.type_f16()]),
+        sym::acosf32 => ("llvm.acos", &[bx.type_f32()]),
+        sym::acosf64 => ("llvm.acos", &[bx.type_f64()]),
+        sym::acosf128 => ("llvm.acos", &[bx.type_f128()]),
+
+        sym::atanf16 => ("llvm.atan", &[bx.type_f16()]),
+        sym::atanf32 => ("llvm.atan", &[bx.type_f32()]),
+        sym::atanf64 => ("llvm.atan", &[bx.type_f64()]),
+        sym::atanf128 => ("llvm.atan", &[bx.type_f128()]),
+
+        sym::atan2f16 => ("llvm.atan2", &[bx.type_f16()]),
+        sym::atan2f32 => ("llvm.atan2", &[bx.type_f32()]),
+        sym::atan2f64 => ("llvm.atan2", &[bx.type_f64()]),
+        sym::atan2f128 => ("llvm.atan2", &[bx.type_f128()]),
+
+        sym::sinhf16 => ("llvm.sinh", &[bx.type_f16()]),
+        sym::sinhf32 => ("llvm.sinh", &[bx.type_f32()]),
+        sym::sinhf64 => ("llvm.sinh", &[bx.type_f64()]),
+        sym::sinhf128 => ("llvm.sinh", &[bx.type_f128()]),
+
+        sym::coshf16 => ("llvm.cosh", &[bx.type_f16()]),
+        sym::coshf32 => ("llvm.cosh", &[bx.type_f32()]),
+        sym::coshf64 => ("llvm.cosh", &[bx.type_f64()]),
+        sym::coshf128 => ("llvm.cosh", &[bx.type_f128()]),
+
+        sym::tanhf16 => ("llvm.tanh", &[bx.type_f16()]),
+        sym::tanhf32 => ("llvm.tanh", &[bx.type_f32()]),
+        sym::tanhf64 => ("llvm.tanh", &[bx.type_f64()]),
+        sym::tanhf128 => ("llvm.tanh", &[bx.type_f128()]),
+
         sym::powf16 => ("llvm.pow", &[bx.type_f16()]),
         sym::powf32 => ("llvm.pow", &[bx.type_f32()]),
         sym::powf64 => ("llvm.pow", &[bx.type_f64()]),

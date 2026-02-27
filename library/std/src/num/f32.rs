@@ -735,7 +735,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn tan(self) -> f32 {
-        cmath::tanf(self)
+        intrinsics::tanf32(self)
     }
 
     /// Computes the arcsine of a number. Return value is in radians in
@@ -765,7 +765,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn asin(self) -> f32 {
-        cmath::asinf(self)
+        intrinsics::asinf32(self)
     }
 
     /// Computes the arccosine of a number. Return value is in radians in
@@ -795,7 +795,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn acos(self) -> f32 {
-        cmath::acosf(self)
+        intrinsics::acosf32(self)
     }
 
     /// Computes the arctangent of a number. Return value is in radians in the
@@ -824,7 +824,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn atan(self) -> f32 {
-        cmath::atanf(self)
+        intrinsics::atanf32(self)
     }
 
     /// Computes the four quadrant arctangent of `self` (`y`) and `other` (`x`) in radians.
@@ -867,7 +867,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn atan2(self, other: f32) -> f32 {
-        cmath::atan2f(self, other)
+        intrinsics::atan2f32(self, other)
     }
 
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
@@ -994,7 +994,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn sinh(self) -> f32 {
-        cmath::sinhf(self)
+        intrinsics::sinhf32(self)
     }
 
     /// Hyperbolic cosine function.
@@ -1024,7 +1024,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn cosh(self) -> f32 {
-        cmath::coshf(self)
+        intrinsics::coshf32(self)
     }
 
     /// Hyperbolic tangent function.
@@ -1054,7 +1054,7 @@ impl f32 {
     #[stable(feature = "rust1", since = "1.0.0")]
     #[inline]
     pub fn tanh(self) -> f32 {
-        cmath::tanhf(self)
+        intrinsics::tanhf32(self)
     }
 
     /// Inverse hyperbolic sine function.

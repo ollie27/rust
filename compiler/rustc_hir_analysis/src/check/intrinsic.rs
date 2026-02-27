@@ -67,12 +67,28 @@ fn intrinsic_operation_unsafety(tcx: TyCtxt<'_>, intrinsic_id: LocalDefId) -> hi
 
         // tidy-alphabetical-start
         | sym::abort
+        | sym::acosf16
+        | sym::acosf32
+        | sym::acosf64
+        | sym::acosf128
         | sym::add_with_overflow
         | sym::aggregate_raw_ptr
         | sym::align_of
+        | sym::asinf16
+        | sym::asinf32
+        | sym::asinf64
+        | sym::asinf128
         | sym::assert_inhabited
         | sym::assert_mem_uninitialized_valid
         | sym::assert_zero_valid
+        | sym::atan2f16
+        | sym::atan2f32
+        | sym::atan2f64
+        | sym::atan2f128
+        | sym::atanf16
+        | sym::atanf32
+        | sym::atanf64
+        | sym::atanf128
         | sym::autodiff
         | sym::bitreverse
         | sym::black_box
@@ -98,6 +114,10 @@ fn intrinsic_operation_unsafety(tcx: TyCtxt<'_>, intrinsic_id: LocalDefId) -> hi
         | sym::cosf32
         | sym::cosf64
         | sym::cosf128
+        | sym::coshf16
+        | sym::coshf32
+        | sym::coshf64
+        | sym::coshf128
         | sym::ctlz
         | sym::ctpop
         | sym::cttz
@@ -198,12 +218,24 @@ fn intrinsic_operation_unsafety(tcx: TyCtxt<'_>, intrinsic_id: LocalDefId) -> hi
         | sym::sinf32
         | sym::sinf64
         | sym::sinf128
+        | sym::sinhf16
+        | sym::sinhf32
+        | sym::sinhf64
+        | sym::sinhf128
         | sym::size_of
         | sym::sqrtf16
         | sym::sqrtf32
         | sym::sqrtf64
         | sym::sqrtf128
         | sym::sub_with_overflow
+        | sym::tanf16
+        | sym::tanf32
+        | sym::tanf64
+        | sym::tanf128
+        | sym::tanhf16
+        | sym::tanhf32
+        | sym::tanhf64
+        | sym::tanhf128
         | sym::three_way_compare
         | sym::truncf16
         | sym::truncf32
@@ -370,6 +402,46 @@ pub(crate) fn check_intrinsic_type(
         sym::cosf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
         sym::cosf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
         sym::cosf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::tanf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::tanf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::tanf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::tanf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::asinf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::asinf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::asinf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::asinf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::acosf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::acosf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::acosf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::acosf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::atanf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::atanf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::atanf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::atanf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::atan2f16 => (0, 0, vec![tcx.types.f16, tcx.types.f16], tcx.types.f16),
+        sym::atan2f32 => (0, 0, vec![tcx.types.f32, tcx.types.f32], tcx.types.f32),
+        sym::atan2f64 => (0, 0, vec![tcx.types.f64, tcx.types.f64], tcx.types.f64),
+        sym::atan2f128 => (0, 0, vec![tcx.types.f128, tcx.types.f128], tcx.types.f128),
+
+        sym::sinhf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::sinhf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::sinhf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::sinhf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::coshf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::coshf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::coshf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::coshf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
+
+        sym::tanhf16 => (0, 0, vec![tcx.types.f16], tcx.types.f16),
+        sym::tanhf32 => (0, 0, vec![tcx.types.f32], tcx.types.f32),
+        sym::tanhf64 => (0, 0, vec![tcx.types.f64], tcx.types.f64),
+        sym::tanhf128 => (0, 0, vec![tcx.types.f128], tcx.types.f128),
 
         sym::powf16 => (0, 0, vec![tcx.types.f16, tcx.types.f16], tcx.types.f16),
         sym::powf32 => (0, 0, vec![tcx.types.f32, tcx.types.f32], tcx.types.f32),

@@ -111,6 +111,13 @@ pub trait EvalContextExt<'tcx>: crate::MiriInterpCxExt<'tcx> {
             #[rustfmt::skip]
             | "sinf32"
             | "cosf32"
+            | "tanf32"
+            | "asinf32"
+            | "acosf32"
+            | "atanf32"
+            | "sinhf32"
+            | "coshf32"
+            | "tanhf32"
             | "expf32"
             | "exp2f32"
             | "logf32"
@@ -127,6 +134,13 @@ pub trait EvalContextExt<'tcx>: crate::MiriInterpCxExt<'tcx> {
                     let res = match intrinsic_name {
                         "sinf32" => host.sin(),
                         "cosf32" => host.cos(),
+                        "tanf32" => host.tan(),
+                        "asinf32" => host.asin(),
+                        "acosf32" => host.acos(),
+                        "atanf32" => host.atan(),
+                        "sinhf32" => host.sinh(),
+                        "coshf32" => host.cosh(),
+                        "tanhf32" => host.tanh(),
                         "expf32" => host.exp(),
                         "exp2f32" => host.exp2(),
                         "logf32" => host.ln(),
@@ -155,6 +169,13 @@ pub trait EvalContextExt<'tcx>: crate::MiriInterpCxExt<'tcx> {
             #[rustfmt::skip]
             | "sinf64"
             | "cosf64"
+            | "tanf64"
+            | "asinf64"
+            | "acosf64"
+            | "atanf64"
+            | "sinhf64"
+            | "coshf64"
+            | "tanhf64"
             | "expf64"
             | "exp2f64"
             | "logf64"
@@ -171,6 +192,13 @@ pub trait EvalContextExt<'tcx>: crate::MiriInterpCxExt<'tcx> {
                     let res = match intrinsic_name {
                         "sinf64" => host.sin(),
                         "cosf64" => host.cos(),
+                        "tanf64" => host.tan(),
+                        "asinf64" => host.asin(),
+                        "acosf64" => host.acos(),
+                        "atanf64" => host.atan(),
+                        "sinhf64" => host.sinh(),
+                        "coshf64" => host.cosh(),
+                        "tanhf64" => host.tanh(),
                         "expf64" => host.exp(),
                         "exp2f64" => host.exp2(),
                         "logf64" => host.ln(),
@@ -261,6 +289,48 @@ pub trait EvalContextExt<'tcx>: crate::MiriInterpCxExt<'tcx> {
                     math::apply_random_float_error_ulp(this, res, 4)
                 });
                 let res = this.adjust_nan(res, &[f]);
+                this.write_scalar(res, dest)?;
+            }
+            "atan2f32" => {
+                let [f1, f2] = check_intrinsic_arg_count(args)?;
+                let f1 = this.read_scalar(f1)?.to_f32()?;
+                let f2 = this.read_scalar(f2)?.to_f32()?;
+
+                let res =
+                    math::fixed_float_value(this, intrinsic_name, &[f1, f2]).unwrap_or_else(|| {
+                        // Using host floats (but it's fine, these operations do not have guaranteed precision).
+                        let res = f1.to_host().atan2(f2.to_host()).to_soft(),
+
+                        // Apply a relative error of 4ULP to introduce some non-determinism
+                        // simulating imprecise implementations and optimizations.
+                        let res = math::apply_random_float_error_ulp(this, res, 4);
+
+                        // Clamp the result to the guaranteed range of this function according to the C standard,
+                        // if any.
+                        math::clamp_float_value(link_name.as_str(), res)
+                    });
+                let res = this.adjust_nan(res, &[f1, f2]);
+                this.write_scalar(res, dest)?;
+            }
+            "atan2f64" => {
+                let [f1, f2] = check_intrinsic_arg_count(args)?;
+                let f1 = this.read_scalar(f1)?.to_f64()?;
+                let f2 = this.read_scalar(f2)?.to_f64()?;
+
+                let res =
+                    math::fixed_float_value(this, intrinsic_name, &[f1, f2]).unwrap_or_else(|| {
+                        // Using host floats (but it's fine, these operations do not have guaranteed precision).
+                        let res = f1.to_host().atan2(f2.to_host()).to_soft(),
+
+                        // Apply a relative error of 4ULP to introduce some non-determinism
+                        // simulating imprecise implementations and optimizations.
+                        let res = math::apply_random_float_error_ulp(this, res, 4);
+
+                        // Clamp the result to the guaranteed range of this function according to the C standard,
+                        // if any.
+                        math::clamp_float_value(link_name.as_str(), res)
+                    });
+                let res = this.adjust_nan(res, &[f1, f2]);
                 this.write_scalar(res, dest)?;
             }
 

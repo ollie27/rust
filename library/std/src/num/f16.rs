@@ -411,7 +411,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn tan(self) -> f16 {
-        cmath::tanf(self as f32) as f16
+        intrinsics::tanf16(self)
     }
 
     /// Computes the arcsine of a number. Return value is in radians in
@@ -447,7 +447,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn asin(self) -> f16 {
-        cmath::asinf(self as f32) as f16
+        intrinsics::asinf16(self)
     }
 
     /// Computes the arccosine of a number. Return value is in radians in
@@ -483,7 +483,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn acos(self) -> f16 {
-        cmath::acosf(self as f32) as f16
+        intrinsics::acosf16(self)
     }
 
     /// Computes the arctangent of a number. Return value is in radians in the
@@ -518,7 +518,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn atan(self) -> f16 {
-        cmath::atanf(self as f32) as f16
+        intrinsics::atanf16(self)
     }
 
     /// Computes the four quadrant arctangent of `self` (`y`) and `other` (`x`) in radians.
@@ -567,7 +567,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn atan2(self, other: f16) -> f16 {
-        cmath::atan2f(self as f32, other as f32) as f16
+        intrinsics::atan2f16(self, other)
     }
 
     /// Simultaneously computes the sine and cosine of the number, `x`. Returns
@@ -723,7 +723,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn sinh(self) -> f16 {
-        cmath::sinhf(self as f32) as f16
+        intrinsics::sinhf16(self)
     }
 
     /// Hyperbolic cosine function.
@@ -759,7 +759,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn cosh(self) -> f16 {
-        cmath::coshf(self as f32) as f16
+        intrinsics::coshf16(self)
     }
 
     /// Hyperbolic tangent function.
@@ -795,7 +795,7 @@ impl f16 {
     #[unstable(feature = "f16", issue = "116909")]
     #[must_use = "method returns a new number and does not mutate the original value"]
     pub fn tanh(self) -> f16 {
-        cmath::tanhf(self as f32) as f16
+        intrinsics::tanhf16(self)
     }
 
     /// Inverse hyperbolic sine function.

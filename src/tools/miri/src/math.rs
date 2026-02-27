@@ -130,24 +130,24 @@ where
         | "sinf64"
         | "cosf32"
         | "cosf64"
-        | "tanhf"
-        | "tanh"
+        | "tanhf32"
+        | "tanhf64"
          => val.clamp(one.neg(), one),
 
         // exp: [0, +INF)
         "expf32" | "exp2f32" | "expf64" | "exp2f64" => val.maximum(zero),
 
         // cosh: [1, +INF)
-        "coshf" | "cosh" => val.maximum(one),
+        "coshf32" | "coshf64" => val.maximum(one),
 
         // acos: [0, π]
-        "acosf" | "acos" => val.clamp(zero, pi),
+        "acosf32" | "acosf64" => val.clamp(zero, pi),
 
         // asin: [-π, +π]
-        "asinf" | "asin" => val.clamp(pi.neg(), pi),
+        "asinf32" | "asinf64" => val.clamp(pi.neg(), pi),
 
         // atan: (-π/2, +π/2)
-        "atanf" | "atan" => val.clamp(pi_over_2.neg(), pi_over_2),
+        "atanf32" | "atanf64" => val.clamp(pi_over_2.neg(), pi_over_2),
 
         // erfc: (-1, 1)
         "erff" | "erf" => val.clamp(one.neg(), one),
@@ -156,7 +156,7 @@ where
         "erfcf" | "erfc" => val.clamp(zero, two),
 
         // atan2(y, x): arctan(y/x) in [−π, +π]
-        "atan2f" | "atan2" => val.clamp(pi.neg(), pi),
+        "atan2f32" | "atan2f64" => val.clamp(pi.neg(), pi),
 
         _ => val,
     }
