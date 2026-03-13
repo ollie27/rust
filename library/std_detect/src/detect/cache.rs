@@ -119,10 +119,7 @@ cfg_select! {
             cfg_select! {
                 windows => {
                     use alloc::vec;
-                    #[link(name = "kernel32")]
-                    unsafe extern "system" {
-                        fn GetEnvironmentVariableA(name: *const u8, buffer: *mut u8, size: u32) -> u32;
-                    }
+                    windows_link::link!("kernel32.dll" "system" fn GetEnvironmentVariableA(name: *const u8, buffer: *mut u8, size: u32) -> u32);
                     let len = unsafe { GetEnvironmentVariableA(RUST_STD_DETECT_UNSTABLE.as_ptr().cast::<u8>(), core::ptr::null_mut(), 0) };
                     if len > 0 {
                         // +1 to include the null terminator.

@@ -50,13 +50,9 @@ struct CONSOLE_SCREEN_BUFFER_INFO {
     dwMaximumWindowSize: COORD,
 }
 
-#[allow(non_snake_case)]
-#[link(name = "kernel32")]
-unsafe extern "system" {
-    fn SetConsoleTextAttribute(handle: HANDLE, attr: WORD) -> BOOL;
-    fn GetStdHandle(which: DWORD) -> HANDLE;
-    fn GetConsoleScreenBufferInfo(handle: HANDLE, info: *mut CONSOLE_SCREEN_BUFFER_INFO) -> BOOL;
-}
+windows_link::link!("kernel32.dll" "system" fn SetConsoleTextAttribute(handle: HANDLE, attr: WORD) -> BOOL);
+windows_link::link!("kernel32.dll" "system" fn GetStdHandle(which: DWORD) -> HANDLE);
+windows_link::link!("kernel32.dll" "system" fn GetConsoleScreenBufferInfo(handle: HANDLE, info: *mut CONSOLE_SCREEN_BUFFER_INFO) -> BOOL);
 
 fn color_to_bits(color: color::Color) -> u16 {
     // magic numbers from mingw-w64's wincon.h
