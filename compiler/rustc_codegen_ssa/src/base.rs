@@ -548,9 +548,10 @@ pub fn maybe_create_entry_wrapper<'a, 'tcx, Bx: BuilderMethods<'a, 'tcx>>(
             let start_fn = cx.get_fn_addr(start_instance);
 
             let i8_ty = cx.type_i8();
+            let i32_ty = cx.type_i32();
             let arg_sigpipe = bx.const_u8(sigpipe);
 
-            let start_ty = cx.type_func(&[cx.val_ty(rust_main), isize_ty, ptr_ty, i8_ty], isize_ty);
+            let start_ty = cx.type_func(&[cx.val_ty(rust_main), isize_ty, ptr_ty, i8_ty], i32_ty);
             (
                 start_fn,
                 start_ty,
@@ -560,12 +561,12 @@ pub fn maybe_create_entry_wrapper<'a, 'tcx, Bx: BuilderMethods<'a, 'tcx>>(
         };
 
         let result = bx.call(start_ty, None, None, start_fn, &args, None, instance);
-        if cx.sess().target.os == Os::Uefi {
-            bx.ret(result);
+        let cast = if cx.sess().target.os == Os::Uefi { // TODO: combine with llfty if else above
+            bx.intcast(result, cx.type_isize(), true) // TODO: should be signed?
         } else {
-            let cast = bx.intcast(result, cx.type_int(), true);
-            bx.ret(cast);
+            bx.intcast(result, cx.type_int(), true) // TODO: maybe skip if type_int is already i32
         }
+        bx.ret(cast);
 
         llfn
     }

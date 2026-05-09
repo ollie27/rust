@@ -237,7 +237,7 @@ fn check_lang_start_fn<'tcx>(tcx: TyCtxt<'tcx>, fn_sig: ty::FnSig<'tcx>, def_id:
             Ty::new_imm_ptr(tcx, Ty::new_imm_ptr(tcx, tcx.types.u8)),
             tcx.types.u8,
         ],
-        tcx.types.isize,
+        tcx.types.i32,
         false,
         fn_sig.safety,
         ExternAbi::Rust,

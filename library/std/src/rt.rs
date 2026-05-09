@@ -154,7 +154,7 @@ fn lang_start_internal(
     argc: isize,
     argv: *const *const u8,
     sigpipe: u8,
-) -> isize {
+) -> i32 {
     // Guard against the code called by this function from unwinding outside of the Rust-controlled
     // code, which is UB. This is a requirement imposed by a combination of how the
     // `#[lang="start"]` attribute is implemented as well as by the implementation of the panicking
@@ -182,7 +182,6 @@ fn lang_start_internal(
             // Return error code for panicking programs.
             101
         });
-        let ret_code = ret_code as isize;
 
         cleanup();
         // Guard against multiple threads calling `libc::exit` concurrently.
@@ -201,7 +200,7 @@ fn lang_start<T: crate::process::Termination + 'static>(
     argc: isize,
     argv: *const *const u8,
     sigpipe: u8,
-) -> isize {
+) -> i32 {
     lang_start_internal(
         &move || crate::sys::backtrace::__rust_begin_short_backtrace(main).report().to_i32(),
         argc,
