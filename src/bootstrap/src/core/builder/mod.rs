@@ -706,7 +706,7 @@ impl Step for Libdir {
         if !builder.config.dry_run() {
             // Avoid deleting the `rustlib/` directory we just copied (in `impl Step for
             // Sysroot`).
-            if !builder.download_rustc() {
+            if !builder.download_rustc() && self.compiler.stage != 0 {
                 let sysroot_target_libdir = sysroot.join(self.target).join("lib");
                 builder.do_if_verbose(|| {
                     eprintln!(
@@ -716,17 +716,6 @@ impl Step for Libdir {
                 });
                 let _ = fs::remove_dir_all(&sysroot_target_libdir);
                 t!(fs::create_dir_all(&sysroot_target_libdir));
-            }
-
-            if self.compiler.stage == 0 {
-                // The stage 0 compiler for the build triple is always pre-built. Ensure that
-                // `libLLVM.so` ends up in the target libdir, so that ui-fulldeps tests can use
-                // it when run.
-                dist::maybe_install_llvm_target(
-                    builder,
-                    self.compiler.host,
-                    &builder.sysroot(self.compiler),
-                );
             }
         }
 
@@ -1268,8 +1257,6 @@ Alternatively, you can set `build.local-rebuild=true` and use a stage0 compiler 
                     )
                 }
             } else {
-                // We still need to link the prebuilt standard library into the ephemeral stage0 sysroot
-                self.ensure(StdLink::from_std(Std::new(compiler, target), compiler));
                 None
             }
         } else {

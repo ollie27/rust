@@ -674,6 +674,17 @@ impl Builder<'_> {
             rustflags.arg(sysroot_str);
         }
 
+        // TODO: make rustc sysroot it's own folder
+        if mode == Mode::ToolRustcPrivate {
+            let mut new_compiler = compiler.clone();
+            new_compiler.stage += 1;
+            let rustc_sysroot = self.sysroot(new_compiler).join("lib").join("rustlib").join(compiler.host).join("lib");
+            let rustc_sysroot_str = rustc_sysroot.as_os_str().to_str().expect("rustc_sysroot should be UTF-8");
+            rustflags.arg("-L");
+            rustflags.arg(rustc_sysroot_str);
+        }
+
+
         let use_new_symbol_mangling = self.config.rust_new_symbol_mangling.or_else(|| {
             if mode != Mode::Std {
                 // The compiler and tools default to the new scheme

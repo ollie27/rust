@@ -163,9 +163,6 @@ impl Step for Std {
         if self.build_compiler.stage == 0
             && !(builder.local_rebuild && target != builder.host_target)
         {
-            let compiler = self.build_compiler;
-            builder.ensure(StdLink::from_std(self, compiler));
-
             return None;
         }
 
@@ -767,53 +764,9 @@ impl Step for StdLink {
             (libdir, hostdir)
         };
 
-        let is_downloaded_beta_stage0 = builder
-            .build
-            .config
-            .initial_rustc
-            .starts_with(builder.out.join(compiler.host).join("stage0/bin"));
+        assert!(compiler.stage != 0);
 
-        // Special case for stage0, to make `rustup toolchain link` and `x dist --stage 0`
-        // work for stage0-sysroot. We only do this if the stage0 compiler comes from beta,
-        // and is not set to a custom path.
-        if compiler.stage == 0 && is_downloaded_beta_stage0 {
-            // Copy bin files from stage0/bin to stage0-sysroot/bin
-            let sysroot = builder.out.join(compiler.host).join("stage0-sysroot");
-
-            let host = compiler.host;
-            let stage0_bin_dir = builder.out.join(host).join("stage0/bin");
-            let sysroot_bin_dir = sysroot.join("bin");
-            t!(fs::create_dir_all(&sysroot_bin_dir));
-            builder.cp_link_r(&stage0_bin_dir, &sysroot_bin_dir);
-
-            let stage0_lib_dir = builder.out.join(host).join("stage0/lib");
-            t!(fs::create_dir_all(sysroot.join("lib")));
-            builder.cp_link_r(&stage0_lib_dir, &sysroot.join("lib"));
-
-            // Copy codegen-backends from stage0
-            let sysroot_codegen_backends = builder.sysroot_codegen_backends(compiler);
-            t!(fs::create_dir_all(&sysroot_codegen_backends));
-            let stage0_codegen_backends = builder
-                .out
-                .join(host)
-                .join("stage0/lib/rustlib")
-                .join(host)
-                .join("codegen-backends");
-            if stage0_codegen_backends.exists() {
-                builder.cp_link_r(&stage0_codegen_backends, &sysroot_codegen_backends);
-            }
-        } else if compiler.stage == 0 {
-            let sysroot = builder.out.join(compiler.host.triple).join("stage0-sysroot");
-
-            if builder.local_rebuild {
-                // On local rebuilds this path might be a symlink to the project root,
-                // which can be read-only (e.g., on CI). So remove it before copying
-                // the stage0 lib.
-                let _ = fs::remove_dir_all(sysroot.join("lib/rustlib/src/rust"));
-            }
-
-            builder.cp_link_r(&builder.initial_sysroot.join("lib"), &sysroot.join("lib"));
-        } else {
+        if compiler.stage != 0 {
             if builder.download_rustc() {
                 // Ensure there are no CI-rustc std artifacts.
                 let _ = fs::remove_dir_all(&libdir);
@@ -1047,6 +1000,7 @@ impl Step for Rustc {
     /// the `build_compiler` targeting the `target` architecture. The artifacts
     /// created will also be linked into the sysroot directory.
     fn run(self, builder: &Builder<'_>) -> Self::Output {
+        dbg!(&self);
         let build_compiler = self.build_compiler;
         let target = self.target;
 
@@ -1562,8 +1516,10 @@ impl Step for RustcLink {
 
     /// Same as `StdLink`, only for librustc
     fn run(self, builder: &Builder<'_>) {
+        dbg!(&self);
         let build_compiler = self.build_compiler;
-        let sysroot_compiler = self.sysroot_compiler;
+        let mut sysroot_compiler = self.sysroot_compiler;
+        sysroot_compiler.stage += 1;
         let target = self.target;
         add_to_sysroot(
             builder,
@@ -1935,15 +1891,13 @@ impl Step for Sysroot {
     }
 
     /// Returns the sysroot that `compiler` is supposed to use.
-    /// For the stage0 compiler, this is stage0-sysroot (because of the initial std build).
-    /// For all other stages, it's the same stage directory that the compiler lives in.
     fn run(self, builder: &Builder<'_>) -> PathBuf {
         let compiler = self.compiler;
         let host_dir = builder.out.join(compiler.host);
 
         let sysroot_dir = |stage| {
             if stage == 0 {
-                host_dir.join("stage0-sysroot")
+                builder.config.initial_sysroot.clone()
             } else if self.force_recompile && stage == compiler.stage {
                 host_dir.join(format!("stage{stage}-test-sysroot"))
             } else if builder.download_rustc() && compiler.stage != builder.top_stage {
@@ -1955,21 +1909,15 @@ impl Step for Sysroot {
         let sysroot = sysroot_dir(compiler.stage);
         trace!(stage = ?compiler.stage, ?sysroot);
 
+        if compiler.stage == 0 {
+            return sysroot;
+        }
+
         builder.do_if_verbose(|| {
             println!("Removing sysroot {} to avoid caching bugs", sysroot.display())
         });
         let _ = fs::remove_dir_all(&sysroot);
         t!(fs::create_dir_all(&sysroot));
-
-        // In some cases(see https://github.com/rust-lang/rust/issues/109314), when the stage0
-        // compiler relies on more recent version of LLVM than the stage0 compiler, it may not
-        // be able to locate the correct LLVM in the sysroot. This situation typically occurs
-        // when we upgrade LLVM version while the stage0 compiler continues to use an older version.
-        //
-        // Make sure to add the correct version of LLVM into the stage0 sysroot.
-        if compiler.stage == 0 {
-            dist::maybe_install_llvm_target(builder, compiler.host, &sysroot);
-        }
 
         // If we're downloading a compiler from CI, we can use the same compiler for all stages other than 0.
         if builder.download_rustc() && compiler.stage != 0 {
@@ -2352,7 +2300,7 @@ impl Step for Assemble {
         let sysroot = builder.sysroot(target_compiler);
         let rustc_libdir = builder.rustc_libdir(target_compiler);
         t!(fs::create_dir_all(&rustc_libdir));
-        let src_libdir = builder.sysroot_target_libdir(build_compiler, host);
+        let src_libdir = builder.sysroot_target_libdir(target_compiler, host);
         for f in builder.read_dir(&src_libdir) {
             let filename = f.file_name().into_string().unwrap();
 
