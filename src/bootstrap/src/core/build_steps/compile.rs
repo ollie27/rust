@@ -2357,7 +2357,6 @@ impl Step for Assemble {
             let filename = f.file_name().into_string().unwrap();
 
             let is_proc_macro = proc_macros.contains(&filename);
-            let is_dylib_or_debug = is_dylib(&f.path()) || is_debug_info(&filename);
 
             // If we link statically to stdlib, do not copy the libstd dynamic library file
             // FIXME: Also do this for Windows once incremental post-optimization stage0 tests
@@ -2372,8 +2371,8 @@ impl Step for Assemble {
                 true
             };
 
-            if is_dylib_or_debug && can_be_rustc_dynamic_dep && !is_proc_macro {
-                builder.copy_link(&f.path(), &rustc_libdir.join(&filename), FileType::Regular);
+            if is_dylib(&f.path()) && can_be_rustc_dynamic_dep && !is_proc_macro {
+                builder.copy_link(&f.path(), &rustc_libdir.join(&filename), FileType::NativeLibrary);
             }
         }
 
