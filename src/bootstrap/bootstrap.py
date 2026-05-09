@@ -934,18 +934,38 @@ class RustBuild(object):
 
     @staticmethod
     def get_toml_static(config_toml, key, section=None):
-        cur_section = None
-        for line in config_toml.splitlines():
-            section_match = re.match(r"^\s*\[(.*)\]\s*$", line)
-            if section_match is not None:
-                cur_section = section_match.group(1)
+        try:
+            import tomllib
+            toml = tomllib.loads(config_toml)
+            print(section, key, tomllib.loads(config_toml))
+            if section is None:
+                result = toml.get(key)
+            else:
+                s = toml.get(section)
+                if s is not None:
+                    result = s.get(key)
+                else:
+                    result = None
+            print(result)
+            return result
+        except ImportError:
+            cur_section = None
+            for line in config_toml.splitlines():
+                section_match = re.match(r"^\s*\[(.*)\]\s*$", line)
+                if section_match is not None:
+                    cur_section = section_match.group(1)
 
-            match = re.match(r"^{}\s*=(.*)$".format(key), line)
-            if match is not None:
-                value = match.group(1)
-                if section is None or section == cur_section:
-                    return RustBuild.get_string(value) or value.strip()
-        return None
+                match = re.match(r"^{}\s*=(.*)$".format(key), line)
+                if match is not None:
+                    value = match.group(1)
+                    if section == cur_section:
+                        return RustBuild.get_string(value) or value.strip()
+                if section is not None and cur_section is None:
+                    match = re.match(r"^{}.{}\s*=(.*)$".format(section, key), line)
+                    if match is not None:
+                        value = match.group(1)
+                        return RustBuild.get_string(value) or value.strip()
+            return None
 
     def cargo(self):
         """Return config path for cargo"""
@@ -968,7 +988,7 @@ class RustBuild(object):
         ... "bin", "cargo")
         True
         """
-        config = self.get_toml(program)
+        config = self.get_toml(program, "build")
         if config:
             return os.path.expanduser(config)
         return os.path.join(self.bin_root(), "bin", "{}{}".format(program, EXE_SUFFIX))
@@ -1141,7 +1161,7 @@ class RustBuild(object):
         # in `src/bootstrap/src/core/builder.rs`.
         env["RUSTFLAGS"] += " -Wrust_2018_idioms -Wunused_lifetimes"
         if self.warnings == "default":
-            deny_warnings = self.get_toml("deny-warnings", "rust") != "false"
+            deny_warnings = self.get_toml("deny-warnings", "rust") != False
         else:
             deny_warnings = self.warnings == "deny"
         if deny_warnings:
@@ -1183,7 +1203,7 @@ class RustBuild(object):
         Note that `default_build_triple` is moderately expensive,
         so use `self.build` where possible.
         """
-        config = self.get_toml("build")
+        config = self.get_toml("build", "build")
         return config or default_build_triple(self.verbose)
 
     def is_git_repository(self, repo_path):
