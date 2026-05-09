@@ -8,6 +8,7 @@ crate-type = ["dylib"]
 
 [dependencies]
 # tidy-alphabetical-start
+mimalloc = { version = "*", features = ["v3"] }
 rustc_driver_impl = { path = "../rustc_driver_impl" }
 # tidy-alphabetical-end
 
