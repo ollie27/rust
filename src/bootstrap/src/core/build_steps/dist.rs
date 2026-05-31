@@ -1197,7 +1197,7 @@ impl Step for Src {
         copy_src_dirs(
             builder,
             &builder.src,
-            &["library", "src/llvm-project/libunwind"],
+            &["library", "src/llvm-project/compiler-rt", "src/llvm-project/libunwind"],
             &[
                 // not needed and contains symlinks which rustup currently
                 // chokes on when unpacking.
@@ -1207,6 +1207,9 @@ impl Step for Src {
                 "library/stdarch/Cargo.toml",
                 "library/stdarch/crates/stdarch-verify",
                 "library/stdarch/crates/intrinsic-test",
+                // The test subdirectory is much larger than the rest of the source,
+                // and we currently don't use these test files anyway.
+                "src/llvm-project/compiler-rt/test"
             ],
             &dst_src,
         );
