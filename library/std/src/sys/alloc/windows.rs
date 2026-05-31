@@ -1,7 +1,6 @@
 use super::{MIN_ALIGN, realloc_fallback};
 use crate::alloc::{GlobalAlloc, Layout, System};
 use crate::ffi::c_void;
-use crate::mem::MaybeUninit;
 use crate::ptr;
 use crate::sys::c;
 
@@ -80,25 +79,6 @@ windows_link::link!("kernel32.dll" "system" fn HeapReAlloc(
 // See https://docs.microsoft.com/windows/win32/api/heapapi/nf-heapapi-heapfree
 windows_link::link!("kernel32.dll" "system" fn HeapFree(hheap: c::HANDLE, dwflags: u32, lpmem: *const c_void) -> c::BOOL);
 
-fn get_process_heap() -> *mut c_void {
-    // SAFETY: GetProcessHeap simply returns a valid handle or NULL so is always safe to call.
-    unsafe { GetProcessHeap() }
-}
-
-#[inline(never)]
-fn process_heap_alloc(
-    _heap: MaybeUninit<c::HANDLE>, // We pass this argument to match the ABI of `HeapAlloc`,
-    flags: u32,
-    bytes: usize,
-) -> *mut c_void {
-    let heap = get_process_heap();
-    if core::intrinsics::unlikely(heap.is_null()) {
-        return ptr::null_mut();
-    }
-    // SAFETY: `heap` is a non-null handle returned by `GetProcessHeap`.
-    unsafe { HeapAlloc(heap, flags, bytes) }
-}
-
 // Header containing a pointer to the start of an allocated block.
 // SAFETY: Size and alignment must be <= `MIN_ALIGN`.
 #[repr(C)]
@@ -106,16 +86,23 @@ struct Header(*mut u8);
 
 // Allocate a block of optionally zeroed memory for a given `layout`.
 // SAFETY: Returns a pointer satisfying the guarantees of `System` about allocated pointers,
-// or null if the operation fails. If this returns non-null `HEAP` will have been successfully
-// initialized.
+// or null if the operation fails.
 #[inline]
 unsafe fn allocate(layout: Layout, zeroed: bool) -> *mut u8 {
+    // SAFETY: GetProcessHeap simply returns a valid handle or NULL so is always safe to call.
+    let heap = unsafe { GetProcessHeap() };
+    if heap.is_null() {
+        // Allocation has failed, could not get the current process heap.
+        return ptr::null_mut();
+    }
+
     // Allocated memory will be either zeroed or uninitialized.
     let flags = if zeroed { HEAP_ZERO_MEMORY } else { 0 };
 
     if layout.align() <= MIN_ALIGN {
+        // SAFETY: `heap` is a non-null handle returned by `GetProcessHeap`.
         // The returned pointer points to the start of an allocated block.
-        process_heap_alloc(MaybeUninit::uninit(), flags, layout.size()) as *mut u8
+        unsafe { HeapAlloc(heap, flags, layout.size()).cast::<u8>() }
     } else {
         // Allocate extra padding in order to be able to satisfy the alignment.
         // This addition does not overflow due to `Layout` type invariants,
@@ -123,7 +110,8 @@ unsafe fn allocate(layout: Layout, zeroed: bool) -> *mut u8 {
         // `align()` is at most `1 << (bits in usize - 2)` if `size()` is non-zero.
         let total = layout.align() + layout.size();
 
-        let ptr = process_heap_alloc(MaybeUninit::uninit(), flags, total) as *mut u8;
+        // SAFETY: `heap` is a non-null handle returned by `GetProcessHeap`.
+        let ptr = unsafe { HeapAlloc(heap, flags, total).cast::<u8>() };
         if ptr.is_null() {
             // Allocation has failed.
             return ptr::null_mut();
@@ -190,9 +178,10 @@ unsafe impl GlobalAlloc for System {
             }
         };
 
+        // SAFETY: GetProcessHeap simply returns a valid handle or NULL so is always safe to call.
         // because `ptr` has been successfully allocated with this allocator,
         // there must be a valid process heap.
-        let heap = get_process_heap();
+        let heap = unsafe { GetProcessHeap() };
 
         // SAFETY: `heap` is a non-null handle returned by `GetProcessHeap`,
         // `block` is a pointer to the start of an allocated block.
@@ -202,9 +191,10 @@ unsafe impl GlobalAlloc for System {
     #[inline]
     unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, new_size: usize) -> *mut u8 {
         if layout.align() <= MIN_ALIGN {
+            // SAFETY: GetProcessHeap simply returns a valid handle or NULL so is always safe to call.
             // because `ptr` has been successfully allocated with this allocator,
             // there must be a valid process heap.
-            let heap = get_process_heap();
+            let heap = unsafe { GetProcessHeap() };
 
             // SAFETY: `heap` is a non-null handle returned by `GetProcessHeap`,
             // `ptr` is a pointer to the start of an allocated block.
